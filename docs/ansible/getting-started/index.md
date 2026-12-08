@@ -7,7 +7,7 @@ tags:
   - Getting Started
 ---
 
-# Getting Started
+# Getting Started with Ansible
 
 Everything you need before you write your first real playbook: what Ansible actually is, how it talks to a machine, how to install it, and how to get from a blank terminal to a working SSH connection and a passing playbook run.
 

@@ -8,7 +8,7 @@ tags:
   - FinOps
 ---
 
-# Cost Optimization
+# AWS Cost Optimization
 
 ## What You'll Learn
 

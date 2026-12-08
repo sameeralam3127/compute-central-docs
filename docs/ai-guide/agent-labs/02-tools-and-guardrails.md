@@ -1,7 +1,7 @@
 ---
 title: "AI Agent Guardrails: Safe Tools, Limits, and Human Approval"
 icon: lucide/shield-check
-description: "A hands-on lab: make an AI agent's tools safe. Path checks, error results the model can recover from, output caps, strict schemas, step and token budgets, and a human approval gate in Python."
+description: "Make AI agent tools safe in Python: path checks, recoverable errors, output caps, strict schemas, step and token budgets, and human approval gates."
 tags:
   - AI
   - Agents

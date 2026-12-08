@@ -7,7 +7,7 @@ tags:
   - Core Concepts
 ---
 
-# Core Concepts
+# Ansible Core Concepts
 
 The surface area you use every day. If [Getting Started](../getting-started/index.md) got you a working connection and one passing playbook, this section is where that playbook's every line stops being magic.
 

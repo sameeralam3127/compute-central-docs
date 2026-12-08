@@ -1,7 +1,7 @@
 ---
-title: "Terraform AWS VPC: Public and Private Subnets, NAT, and Security Groups"
+title: "Terraform AWS VPC: Subnets, NAT, and Security Groups"
 icon: lucide/network
-description: "Step 3 of the Terraform AWS project: build a VPC across two Availability Zones with public and private subnets, a NAT gateway, route tables, and chained security groups, then apply it."
+description: "Step 3 of the Terraform AWS project: build a two-AZ AWS VPC with public/private subnets, NAT gateway, route tables, and chained security groups."
 tags:
   - Terraform
   - AWS

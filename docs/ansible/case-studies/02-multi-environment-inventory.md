@@ -1,7 +1,7 @@
 ---
 title: "Ansible Inventory for Dev, Staging, and Prod Environments"
 icon: lucide/layers
-description: "How to structure Ansible inventory for dev, staging, and production — separate inventories, per-environment group_vars, and guardrails so a mistake can't reach prod."
+description: "Structure Ansible inventory for dev, staging, and prod using separate inventories, per-environment group_vars, and guardrails against prod mistakes."
 tags:
   - Ansible
   - Case Studies

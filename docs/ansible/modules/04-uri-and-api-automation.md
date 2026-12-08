@@ -1,7 +1,7 @@
 ---
 title: "Ansible uri Module (ansible.builtin.uri): REST API Examples"
 icon: lucide/globe
-description: "Ansible uri module examples: GET and POST to REST APIs, JSON bodies, auth, retries, and status_code, plus a converter that turns any curl command into a uri task."
+description: "Automate REST APIs with the Ansible uri module: GET/POST, JSON bodies, auth, retries, status_code, and an interactive curl-to-uri converter."
 tags:
   - Ansible
   - Modules

@@ -1,7 +1,7 @@
 ---
 title: "Ansible Template Module: Config File Example"
 icon: lucide/file-cog
-description: "The Ansible template module renders a Jinja2 .j2 file with the host's variables and copies the result to the target. Loops, conditionals, and why not lineinfile."
+description: "Use the Ansible template module to render Jinja2 .j2 config files with loops and conditionals—and learn when template beats lineinfile."
 tags:
   - Ansible
   - Jinja2

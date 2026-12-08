@@ -1,7 +1,7 @@
 ---
-title: "Terraform AWS Project: Deploy a Web App With ECS, ALB, and RDS"
+title: "Terraform AWS Project: Deploy a Web App on ECS, ALB & RDS"
 icon: lucide/rocket
-description: "A hands-on Terraform project: deploy a containerized web app on AWS with a VPC, Application Load Balancer, ECS Fargate, RDS PostgreSQL, Secrets Manager, HTTPS, and a GitHub Actions pipeline with OIDC."
+description: "Hands-on Terraform AWS project: deploy a containerized web app on VPC, ALB, ECS Fargate, RDS PostgreSQL, Secrets Manager, HTTPS, and GitHub Actions."
 tags:
   - Terraform
   - AWS

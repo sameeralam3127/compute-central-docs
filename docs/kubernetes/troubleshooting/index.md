@@ -7,7 +7,7 @@ tags:
   - Troubleshooting
 ---
 
-# Troubleshooting
+# Kubernetes Troubleshooting
 
 `kubectl` output is rarely the actual problem — `CrashLoopBackOff`, `Pending`, and `503` are symptoms, not root causes. This page is the methodology and the diagnostic toolkit; the pages after it work through each failure category symptom by symptom, with the real diagnosis and fix for each.
 

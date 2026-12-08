@@ -7,7 +7,7 @@ tags:
   - Modules
 ---
 
-# Modules
+# Terraform Modules
 
 ## What You'll Learn
 

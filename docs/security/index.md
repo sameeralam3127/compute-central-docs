@@ -8,7 +8,7 @@ tags:
   - Overview
 ---
 
-# Security
+# DevSecOps and Cloud Security
 
 Security isn't a separate phase at the end of delivery — it's a set of habits built into how code is written, how artifacts are built, how systems are configured, and how people and workloads authenticate. This section covers the security practices DevOps and platform engineers own day to day, with tools you can put into a pipeline this week.
 

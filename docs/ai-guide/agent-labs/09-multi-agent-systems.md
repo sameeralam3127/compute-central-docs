@@ -1,7 +1,7 @@
 ---
-title: "Multi-Agent Systems in Python: Orchestrator and Specialist Agents"
+title: "Multi-Agent Systems in Python: Orchestrator & Sub-Agents"
 icon: lucide/network
-description: "A hands-on lab: split one AI agent into specialist sub-agents. Build parallel fan-out in code and a coordinator agent that delegates, then compare cost, speed, and failure modes."
+description: "Split a single AI agent into specialist sub-agents in Python: parallel fan-out, coordinator delegation, and trade-offs in cost, speed, and reliability."
 tags:
   - AI
   - Agents

@@ -8,7 +8,7 @@ tags:
   - Security
 ---
 
-# Security
+# Ansible Security
 
 ## What You'll Learn
 

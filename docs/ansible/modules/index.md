@@ -7,7 +7,7 @@ tags:
   - Modules
 ---
 
-# Modules
+# Ansible Modules Reference
 
 If [Core Concepts: Modules](../core-concepts/04-modules.md) covered the mental model — check-then-act, FQCNs — this section is the reference: which module to reach for, and the decision trees that make the choice mechanical instead of a guess.
 

@@ -7,7 +7,7 @@ tags:
   - Interview Preparation
 ---
 
-# Interview Preparation
+# Ansible Interview Preparation
 
 Every question on the pages below links back to the concept page that actually teaches it. That's deliberate: memorizing "role defaults are lowest precedence" is worth far less than understanding *why* — which is the difference between passing a screening question and holding up under a senior follow-up.
 

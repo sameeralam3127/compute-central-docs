@@ -1,7 +1,7 @@
 ---
 title: "Kubernetes CrashLoopBackOff Incident Debugging Case Study"
 icon: lucide/bug
-description: "A realistic CrashLoopBackOff incident walked through describe, logs --previous, and events to find a renamed ConfigMap key hiding behind misleading probe failures."
+description: "Walk through a realistic Kubernetes CrashLoopBackOff incident using describe, logs --previous, and events to spot a renamed ConfigMap key."
 tags:
   - Kubernetes
   - Case Studies

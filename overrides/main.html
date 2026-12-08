@@ -6,14 +6,14 @@
 
 {#-
   Same fallback order as the stock block, but the site-name suffix is
-  dropped once it would push the tag past ~70 characters, which is where
-  Google starts truncating titles in search results.
+  dropped once it would push the tag past ~60 characters, where Google
+  commonly truncates or rewrites titles in search results.
 -#}
 {% block htmltitle %}
   {% set base_title = (page.meta.title if page.meta and page.meta.title else (page.title | striptags if page.title else none)) %}
   {% if not base_title %}
     <title>{{ config.site_name }}</title>
-  {% elif (base_title ~ " - " ~ config.site_name) | length > 70 %}
+  {% elif (base_title ~ " - " ~ config.site_name) | length > 60 %}
     <title>{{ base_title }}</title>
   {% else %}
     <title>{{ base_title }} - {{ config.site_name }}</title>

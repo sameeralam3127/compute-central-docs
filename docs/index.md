@@ -9,7 +9,7 @@ hide:
 <section class="cc-hero">
   <div class="cc-hero-copy">
     <p class="cc-eyebrow">DevOps · SRE · Platform engineering</p>
-    <h1>Compute Central</h1>
+    <h1>DevOps, Cloud &amp; SRE Guides</h1>
     <p class="cc-hero-lead">Practical, lab-tested guides for the infrastructure you actually run — <strong>Linux, networking, containers, Kubernetes, cloud, automation, CI/CD, reliability, and security</strong>, explained from first principles all the way to production.</p>
     <div class="cc-hero-actions">
       <a class="md-button md-button--primary" href="foundations/">Start with the foundations <span aria-hidden="true">→</span></a>

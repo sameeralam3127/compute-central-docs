@@ -1,7 +1,7 @@
 ---
 title: "Prompt Injection in AI Agents: A Hands-On Defense Lab"
 icon: lucide/shield-alert
-description: "A hands-on lab: see indirect prompt injection reach an AI agent through a log line, then layer the defenses that hold: least privilege, approval gates, egress control, memory hygiene, and evals."
+description: "See indirect prompt injection reach an AI agent through logs, then layer defenses: least privilege, approval gates, egress control, and evals."
 tags:
   - AI
   - Agents

@@ -1,7 +1,7 @@
 ---
 title: "How to Evaluate an AI Agent: A Python Eval Harness Lab"
 icon: lucide/clipboard-check
-description: "A hands-on lab: build an eval harness for an AI agent. Run repeated trials, grade every run with deterministic checks, track pass rate, steps, and tokens, and gate changes in CI."
+description: "Build an AI agent eval harness in Python: run repeated trials, grade with deterministic checks, track pass rate and token cost, and gate changes in CI."
 tags:
   - AI
   - Agents

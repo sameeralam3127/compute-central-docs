@@ -1,7 +1,7 @@
 ---
 title: "Containerize a Python Web App and Push It to Amazon ECR"
 icon: lucide/container
-description: "Step 2 of the Terraform AWS project: a small Flask and PostgreSQL web app, a non-root Dockerfile, local testing with Docker Compose, and pushing an ARM64 image to Amazon ECR."
+description: "Step 2 of the Terraform AWS project: build a Flask and PostgreSQL app, non-root Dockerfile, local Docker Compose setup, and push ARM64 to ECR."
 tags:
   - Terraform
   - AWS

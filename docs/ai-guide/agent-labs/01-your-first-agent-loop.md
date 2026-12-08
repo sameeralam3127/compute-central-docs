@@ -1,7 +1,7 @@
 ---
 title: "Build an AI Agent Loop in Python: Tool Use From Scratch"
 icon: lucide/repeat
-description: "A hands-on lab: write an AI agent loop in about 60 lines of Python with the Anthropic SDK. Define tools, run tool calls, send results back, and see what agent frameworks do for you."
+description: "Build a Python AI agent loop in 60 lines with the Anthropic SDK: define tools, handle tool calls, return results, and compare with frameworks."
 tags:
   - AI
   - Agents

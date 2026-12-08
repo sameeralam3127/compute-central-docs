@@ -1,7 +1,7 @@
 ---
 title: "Ansible Handlers and notify Explained"
 icon: lucide/bell
-description: "An Ansible handler runs once, after the current section of the play, and only if a task that notified it changed. notify, listen, flush_handlers, and force_handlers."
+description: "Learn how Ansible handlers work: run tasks once only on change, plus notify, listen, flush_handlers, and force_handlers examples."
 tags:
   - Ansible
   - Core Concepts
