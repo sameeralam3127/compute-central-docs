@@ -7,7 +7,7 @@ tags:
   - Getting Started
 ---
 
-# Getting Started
+# Getting Started with Kubernetes
 
 Everything you need before you write your first real manifest: why Kubernetes exists, what it actually is, how its control plane works, how to get `kubectl` talking to a cluster, and how to go from a blank terminal to a running, reachable Deployment.
 

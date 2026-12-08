@@ -1,7 +1,7 @@
 ---
 title: "Fix Ansible become Errors: sudo Password, PowerShell"
 icon: lucide/shield-alert
-description: "Fix Ansible become and permission failures — missing sudo password, requiretty with pipelining, the PowerShell shell family error on Windows, and permission denied."
+description: "Fix Ansible become and permission errors: missing sudo password, requiretty with pipelining, Windows PowerShell shell family errors, and EACCES."
 tags:
   - Ansible
   - Troubleshooting

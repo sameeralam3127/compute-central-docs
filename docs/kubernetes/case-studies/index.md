@@ -7,7 +7,7 @@ tags:
   - Case Studies
 ---
 
-# Case Studies
+# Kubernetes Case Studies
 
 Every earlier section teaches one concept at a time. These case studies put several together the way a real production task actually requires — a realistic scenario, real manifests, real `kubectl` commands, and a failure path with its fix, not just the happy path.
 

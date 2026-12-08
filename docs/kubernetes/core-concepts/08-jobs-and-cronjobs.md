@@ -1,7 +1,7 @@
 ---
 title: "Kubernetes Jobs and CronJobs: Batch and Scheduled Workloads"
 icon: lucide/clock
-description: "Kubernetes Jobs and CronJobs — batch vs long-running workloads, completions, parallelism, backoffLimit and BackoffLimitExceeded, schedules, and concurrencyPolicy."
+description: "Run batch tasks in Kubernetes with Jobs and CronJobs: completions, parallelism, backoffLimit, schedules, and concurrencyPolicy explained."
 tags:
   - Kubernetes
   - Core Concepts

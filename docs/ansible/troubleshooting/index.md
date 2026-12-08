@@ -7,7 +7,7 @@ tags:
   - Troubleshooting
 ---
 
-# Troubleshooting
+# Ansible Troubleshooting
 
 A playbook failure message is rarely the actual problem — it's a symptom. This page is the methodology; the pages after it cover each failure category in depth.
 

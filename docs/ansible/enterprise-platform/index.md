@@ -1,7 +1,7 @@
 ---
 title: "Ansible Automation Platform (AAP) and AWX Guide"
 icon: lucide/building-2
-description: "The Ansible ecosystem explained — ansible-core, the ansible package, AWX, Red Hat Ansible Automation Platform, Controller, Mesh, Event-Driven Ansible, and licensing."
+description: "Compare ansible-core, the Ansible package, AWX, Red Hat Ansible Automation Platform, Controller, Mesh, Event-Driven Ansible, and licensing."
 tags:
   - Ansible
   - Enterprise Platform

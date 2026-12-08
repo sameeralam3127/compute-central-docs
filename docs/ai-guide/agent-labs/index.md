@@ -1,7 +1,7 @@
 ---
 title: "AI Agent Labs: Build an Incident Triage Agent in Python"
 icon: lucide/flask-conical
-description: "Hands-on AI agent labs for DevOps engineers: agent loops, guardrails, tokens and memory, MCP servers and clients, evals, prompt injection, multi-agent systems, A2A, LangChain, and LiteLLM."
+description: "Hands-on AI agent labs for DevOps engineers: agent loops, guardrails, memory, MCP servers and clients, evals, prompt injection, multi-agent, and A2A."
 tags:
   - AI
   - Agents

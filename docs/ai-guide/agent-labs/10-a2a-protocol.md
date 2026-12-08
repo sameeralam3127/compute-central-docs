@@ -1,7 +1,7 @@
 ---
-title: "A2A Protocol Tutorial: Agent-to-Agent Communication in Python"
+title: "A2A Protocol Tutorial: Agent-to-Agent Messaging in Python"
 icon: lucide/arrow-left-right
-description: "A hands-on lab: serve an AI agent over the Agent2Agent (A2A) protocol with a2a-sdk 1.x, publish an agent card, stream task status and artifacts, and call the remote agent as a tool. A2A vs MCP explained."
+description: "Serve an AI agent over the Agent2Agent (A2A) protocol with a2a-sdk 1.x, publish an agent card, stream tasks, and compare A2A vs MCP."
 tags:
   - AI
   - Agents

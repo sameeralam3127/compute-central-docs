@@ -7,7 +7,7 @@ tags:
   - Case Studies
 ---
 
-# Case Studies
+# Ansible Case Studies
 
 Every earlier section teaches one concept at a time. These case studies put several together the way a real production task actually requires — with a failure scenario and its fix included, not just the happy path.
 

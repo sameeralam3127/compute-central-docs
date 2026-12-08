@@ -1,7 +1,7 @@
 ---
 title: "Build an MCP Server in Python (MCP SDK 2.x MCPServer)"
 icon: lucide/plug
-description: "A hands-on lab: turn agent tools into a Model Context Protocol server with the Python MCP SDK 2.x, test it with MCP Inspector, and connect it to Claude Code. Covers MCPServer, ToolError, and annotations."
+description: "Build an MCP server with Python MCP SDK 2.x, test with MCP Inspector, and connect to Claude Code. Covers MCPServer, ToolError, and tool annotations."
 tags:
   - AI
   - Agents

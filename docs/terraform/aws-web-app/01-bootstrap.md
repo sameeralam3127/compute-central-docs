@@ -1,7 +1,7 @@
 ---
-title: "Terraform Bootstrap on AWS: S3 State Bucket, ECR, and GitHub OIDC"
+title: "Terraform AWS Bootstrap: S3 State, ECR, and GitHub OIDC"
 icon: lucide/key-round
-description: "Step 1 of the Terraform AWS project: create an S3 state bucket with native locking, an ECR repository, and GitHub Actions OIDC roles in a bootstrap stack, then migrate its own state."
+description: "Step 1 of the Terraform AWS project: create an S3 state bucket with native locking, an ECR repo, and GitHub Actions OIDC roles, then migrate state."
 tags:
   - Terraform
   - AWS

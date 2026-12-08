@@ -7,7 +7,7 @@ tags:
   - Interview Preparation
 ---
 
-# Interview Preparation
+# Kubernetes Interview Preparation
 
 Every question below ties back to a real operational concept, not a memorized definition. Reciting "a Service has four types" is worth far less than being able to explain what breaks when a selector doesn't match — which is the difference between passing a screening question and holding up under a senior follow-up.
 

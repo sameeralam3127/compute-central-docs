@@ -1,7 +1,7 @@
 ---
-title: "Terraform RDS PostgreSQL With Secrets Manager Managed Passwords"
+title: "Terraform RDS PostgreSQL With Secrets Manager Passwords"
 icon: lucide/database
-description: "Step 4 of the Terraform AWS project: a private, encrypted RDS PostgreSQL instance with an RDS-managed master password in Secrets Manager, backups, and per-environment deletion protection."
+description: "Step 4 of the Terraform AWS project: provision a private, encrypted RDS PostgreSQL database with Secrets Manager password rotation and backups."
 tags:
   - Terraform
   - AWS

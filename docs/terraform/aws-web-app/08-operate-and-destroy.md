@@ -1,7 +1,7 @@
 ---
-title: "Operate, Troubleshoot, and Destroy a Terraform-Managed ECS App"
+title: "Operate, Debug, and Destroy a Terraform-Managed ECS App"
 icon: lucide/wrench
-description: "Step 8 of the Terraform AWS project: deploy and roll back by image tag, debug inside the VPC with ECS Exec, detect drift, troubleshoot common ECS and ALB failures, and tear everything down in the right order."
+description: "Step 8 of the Terraform AWS project: deploy and roll back by image tag, debug with ECS Exec, detect drift, fix ALB/ECS errors, and tear down cleanly."
 tags:
   - Terraform
   - AWS

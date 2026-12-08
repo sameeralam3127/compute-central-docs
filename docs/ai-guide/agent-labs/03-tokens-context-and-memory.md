@@ -1,7 +1,7 @@
 ---
 title: "LLM Tokens, Temperature, Context Windows, and Agent Memory"
 icon: lucide/gauge
-description: "A hands-on lab: count tokens with the Claude API, see what temperature does to sampling and why current Claude models reject it, manage the context window, and give an agent long-term memory."
+description: "Count tokens with the Claude API, understand sampling and temperature limits, manage the context window, and add long-term memory to a Python agent."
 tags:
   - AI
   - Agents

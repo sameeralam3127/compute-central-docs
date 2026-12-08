@@ -7,7 +7,7 @@ tags:
   - Security
 ---
 
-# Security
+# Kubernetes Security
 
 Kubernetes ships with no security posture by default — anyone who can reach the API server can do nothing until you configure who they are, what they're allowed to do, and what their workloads are allowed to run as. This section builds that posture layer by layer: identity first, then authorization, then the pod-level and supply-chain controls that keep a compromised container from becoming a compromised cluster.
 

@@ -8,7 +8,7 @@ tags:
   - Scenarios
 ---
 
-# Interview Prep: Scenario-Based Questions
+# Kubernetes Interview Prep: Scenario-Based Questions
 
 Senior interviews test **reasoning**, not memorized definitions. Each scenario below is deliberately open-ended — the value is in the process you narrate out loud, not a single "correct" one-liner.
 

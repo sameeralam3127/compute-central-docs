@@ -1,7 +1,7 @@
 ---
-title: "LangChain Agent Tutorial: create_agent, Tools, and Middleware"
+title: "LangChain Agent Tutorial: create_agent and Middleware"
 icon: lucide/link
-description: "A hands-on lab: rebuild a tool-using AI agent with LangChain 1.x and Claude. create_agent, @tool, ChatAnthropic, and middleware for call limits and human-in-the-loop approval, compared line by line with a hand-written loop."
+description: "Rebuild a tool-using AI agent with LangChain 1.x and Claude: create_agent, @tool, ChatAnthropic, call limits, and human approval middleware."
 tags:
   - AI
   - Agents

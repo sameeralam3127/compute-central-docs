@@ -7,7 +7,7 @@ tags:
   - Interview Preparation
 ---
 
-# Interview Prep: Senior & Architect Questions
+# Kubernetes Interview Prep: Senior & Architect Questions
 
 These questions test architectural judgment across an entire organization's platform, not knowledge of a single cluster's YAML. A strong answer names the tradeoff explicitly rather than presenting one option as universally correct.
 

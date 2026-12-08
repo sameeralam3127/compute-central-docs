@@ -1,7 +1,7 @@
 ---
-title: "LiteLLM Tutorial: One Agent Loop Across Claude, OpenAI, and Local Models"
+title: "LiteLLM Tutorial: Multi-Provider Agents in Python"
 icon: lucide/shuffle
-description: "A hands-on lab: run the same tool-using AI agent on any provider with LiteLLM. OpenAI-format tool calls, token counting, cost tracking, drop_params, and what a common interface loses."
+description: "Run one tool-using AI agent across Claude, OpenAI, and local models with LiteLLM: OpenAI-format tools, token and cost tracking, and drop_params."
 tags:
   - AI
   - Agents

@@ -1,7 +1,7 @@
 ---
 title: "Build an AI Incident Triage Agent With Structured Reports"
 icon: lucide/siren
-description: "A hands-on lab: build an AI agent that investigates a production incident with read-only tools and returns a structured triage report through a strict tool schema. Least privilege, red herrings, and evidence."
+description: "Build a read-only AI incident triage agent in Python that investigates production failures and returns a structured report via a strict tool schema."
 tags:
   - AI
   - Agents

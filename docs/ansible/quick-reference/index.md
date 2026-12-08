@@ -7,7 +7,7 @@ tags:
   - Quick Reference
 ---
 
-# Quick Reference
+# Ansible Quick Reference
 
 No prose, no "why" — just the tables. For the explanations, every page here links back to its full concept page.
 

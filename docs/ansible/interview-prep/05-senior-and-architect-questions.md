@@ -7,7 +7,7 @@ tags:
   - Interview Preparation
 ---
 
-# Interview Prep: Senior & Architect Questions
+# Ansible Interview Prep: Senior & Architect Questions
 
 These questions test architectural judgment across a whole organization, not a single playbook. There's rarely one right answer; interviewers listen for trade-offs, sequencing, and how you'd make the decision stick with other teams.
 

@@ -7,7 +7,7 @@ tags:
   - Interview Preparation
 ---
 
-# Interview Prep: Core Concepts
+# Kubernetes Interview Prep: Core Concepts
 
 ## What is a Pod, and why doesn't Kubernetes just run containers directly?
 

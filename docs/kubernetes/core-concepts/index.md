@@ -7,7 +7,7 @@ tags:
   - Core Concepts
 ---
 
-# Core Concepts
+# Kubernetes Core Concepts
 
 The objects you'll write YAML for every day. If [Getting Started](../getting-started/index.md) got you a running Deployment and a working `kubectl`, this section is where those objects stop being magic and start being things you can reason about and combine deliberately.
 

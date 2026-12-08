@@ -7,7 +7,7 @@ tags:
   - Production Engineering
 ---
 
-# Production Engineering
+# Kubernetes Production Engineering
 
 Getting a workload to run on Kubernetes is the easy part. This section is the discipline that separates a cluster that survives a bad Tuesday from one that doesn't: sizing it correctly, controlling its cost, deciding whether you need more than one, planning for the day it fails outright, and proving — with a checklist, not a feeling — that a workload is actually ready for production traffic.
 

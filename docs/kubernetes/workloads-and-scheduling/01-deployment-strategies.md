@@ -1,7 +1,7 @@
 ---
 title: "Kubernetes Deployment Strategies: Rolling, Recreate, Canary"
 icon: lucide/refresh-cw
-description: "Kubernetes deployment strategies: rolling update vs recreate, maxSurge and maxUnavailable with an interactive rollout calculator, PodDisruptionBudgets, and canary."
+description: "Compare Kubernetes deployment strategies: rolling update vs recreate, maxSurge and maxUnavailable with an interactive calculator, PDBs, and canary."
 tags:
   - Kubernetes
   - Workloads & Scheduling

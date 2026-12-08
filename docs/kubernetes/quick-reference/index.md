@@ -7,7 +7,7 @@ tags:
   - Quick Reference
 ---
 
-# Quick Reference
+# Kubernetes Quick Reference
 
 No prose, no "why" — just the tables. For the explanations, see [Core Concepts](../core-concepts/index.md), [Troubleshooting](../troubleshooting/index.md), and [Interview Preparation](../interview-prep/index.md).
 

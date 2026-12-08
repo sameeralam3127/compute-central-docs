@@ -1,7 +1,7 @@
 ---
 title: "Terraform ACM Certificate and Route 53 for an ALB (HTTPS)"
 icon: lucide/lock
-description: "Step 6 of the Terraform AWS project: serve the app on a custom domain over HTTPS with an ACM certificate, DNS validation in Route 53, an HTTPS listener, and an HTTP-to-HTTPS redirect."
+description: "Step 6 of the Terraform AWS project: serve your app on a custom domain over HTTPS using ACM, Route 53 DNS validation, and HTTP-to-HTTPS redirect."
 tags:
   - Terraform
   - AWS

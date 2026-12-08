@@ -1,5 +1,5 @@
 ---
-title: "AWS CLI for Accounts and Organizations: Account ID, SSO, SCPs"
+title: "AWS CLI for Accounts & Organizations: Account ID, SSO, SCPs"
 icon: lucide/building-2
 description: "Get your AWS account ID with aws sts get-caller-identity, run AWS Organizations and IAM Identity Center from the CLI, plus SSO profiles, SCPs, and budgets."
 tags:

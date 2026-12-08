@@ -7,7 +7,7 @@ tags:
   - Quick Reference
 ---
 
-# YAML Cheat Sheet
+# Kubernetes YAML Cheat Sheet
 
 One clean, current skeleton per kind. No padding — add fields as your case needs them.
 

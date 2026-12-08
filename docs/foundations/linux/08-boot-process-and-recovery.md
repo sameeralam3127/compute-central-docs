@@ -1,5 +1,5 @@
 ---
-title: "Linux Boot Process and Recovery: GRUB, initramfs, Rescue Mode"
+title: "Linux Boot Process & Recovery: GRUB, initramfs, Rescue Mode"
 icon: lucide/life-buoy
 description: "How Linux boots from firmware to systemd, and how to recover: GRUB kernel arguments, rescue mode, a broken fstab, a lost root password, and cloud instances."
 tags:

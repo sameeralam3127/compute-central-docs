@@ -1,7 +1,7 @@
 ---
 title: "Build Your Own AI Chat Client With MCP Tools in Python"
 icon: lucide/messages-square
-description: "A hands-on lab: build a terminal chat app that connects to MCP servers, turns their tools into Claude tool definitions, routes tool calls, keeps conversation memory, and shows token usage."
+description: "Build a terminal chat client that connects to MCP servers, maps tools for Claude, routes tool calls, keeps memory, and tracks token usage."
 tags:
   - AI
   - Agents

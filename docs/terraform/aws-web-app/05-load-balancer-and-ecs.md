@@ -1,7 +1,7 @@
 ---
-title: "Terraform ECS Fargate Service Behind an Application Load Balancer"
+title: "Terraform ECS Fargate Behind an Application Load Balancer"
 icon: lucide/server
-description: "Step 5 of the Terraform AWS project: deploy the app on ECS Fargate behind an ALB with Terraform. Task and execution roles, secrets injection, health checks, rolling deploys with a circuit breaker, autoscaling, and logs."
+description: "Step 5 of the Terraform AWS project: deploy ECS Fargate behind an ALB with IAM roles, Secrets Manager, health checks, circuit breaker, and logs."
 tags:
   - Terraform
   - AWS

@@ -7,7 +7,7 @@ tags:
   - Production Engineering
 ---
 
-# Cost Optimization
+# Kubernetes Cost Optimization
 
 ## What You'll Learn
 

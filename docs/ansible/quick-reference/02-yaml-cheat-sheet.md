@@ -7,7 +7,7 @@ tags:
   - Quick Reference
 ---
 
-# YAML Cheat Sheet
+# Ansible YAML Cheat Sheet
 
 ```yaml
 # Mapping

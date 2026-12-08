@@ -1,7 +1,7 @@
 ---
-title: "Terraform CI/CD With GitHub Actions, OIDC, and terraform test"
+title: "Terraform CI/CD: GitHub Actions, OIDC, and terraform test"
 icon: lucide/git-pull-request
-description: "Step 7 of the Terraform AWS project: plan on pull requests and deploy on merge with GitHub Actions. OIDC roles with no stored keys, terraform test with a mocked AWS provider, image build and push, and a smoke test."
+description: "Step 7 of the Terraform AWS project: automate plan and deploy with GitHub Actions, OIDC auth, mocked terraform test, ECR push, and smoke tests."
 tags:
   - Terraform
   - AWS

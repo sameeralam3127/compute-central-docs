@@ -1,7 +1,7 @@
 ---
 title: "Real Outages Behind Linux, Shell, DNS, TLS, and Git"
 icon: lucide/siren
-description: "Real incidents behind the fundamentals, from Steam's rm -rf and the 2012 leap second to Slack's DNSSEC outage and PyTorch's dependency confusion, each with its guardrail."
+description: "Real infrastructure outages behind DevOps fundamentals—from Steam's rm -rf and the 2012 leap second to Slack DNSSEC and PyTorch—with key guardrails."
 tags:
   - Foundations
   - Incidents

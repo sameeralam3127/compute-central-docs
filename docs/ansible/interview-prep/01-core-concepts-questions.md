@@ -7,7 +7,7 @@ tags:
   - Interview Preparation
 ---
 
-# Interview Prep: Core Concepts
+# Ansible Interview Prep: Core Concepts
 
 ## What is idempotency, and why does it matter operationally?
 
