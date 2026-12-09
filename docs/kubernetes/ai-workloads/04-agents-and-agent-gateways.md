@@ -1,7 +1,7 @@
 ---
 title: "AI Agents on Kubernetes: MCP, Agent Gateways, and Sandboxes"
 icon: lucide/bot
-description: "Run AI agents on Kubernetes safely: lock down agent pods, put MCP servers behind an agent gateway like agentgateway, set token budgets, and sandbox agent code."
+description: "Run AI agents safely on Kubernetes: isolate agent pods, route MCP servers via agent gateways, enforce token budgets, and sandbox code."
 tags:
   - Kubernetes
   - AI

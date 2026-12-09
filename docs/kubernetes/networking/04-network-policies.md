@@ -1,7 +1,7 @@
 ---
 title: "Kubernetes NetworkPolicy: Default-Deny Patterns"
 icon: lucide/shield
-description: The default-allow-all reality of Kubernetes networking, default-deny patterns, ingress/egress rules with podSelector and namespaceSelector, and CNI dependency.
+description: "Kubernetes NetworkPolicies: default-allow behavior, default-deny baselines, podSelector/namespaceSelector rules, and CNI support."
 tags:
   - Kubernetes
   - Networking

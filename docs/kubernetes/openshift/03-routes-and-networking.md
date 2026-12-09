@@ -1,7 +1,7 @@
 ---
 title: "OpenShift Route vs Ingress: Routes and OVN Networking"
 icon: lucide/route
-description: "An OpenShift Route exposes a Service through the built-in HAProxy router; Ingress is the Kubernetes standard, and OpenShift turns Ingress objects into Routes."
+description: "OpenShift Routes vs Kubernetes Ingress: HAProxy router edge/reencrypt TLS termination and automatic Ingress-to-Route translation."
 tags:
   - Kubernetes
   - OpenShift

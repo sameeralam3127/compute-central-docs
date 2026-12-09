@@ -1,7 +1,7 @@
 ---
 title: "LLM Fundamentals: Tokens, Context Windows, and Prediction"
 icon: lucide/cpu
-description: "How an LLM works: it predicts the next token from everything before it, one token at a time. Tokens, context windows, probability, and why models hallucinate."
+description: "How LLMs work: next-token prediction, tokenization, context windows, sampling probability, and why language models hallucinate."
 tags:
   - AI
   - LLM

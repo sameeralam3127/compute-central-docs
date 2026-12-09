@@ -1,7 +1,7 @@
 ---
 title: "Kubernetes Workloads and Scheduling Guide"
 icon: lucide/layers
-description: How Deployments, StatefulSets, and DaemonSets roll out changes, how the scheduler places pods, and how requests, limits, and autoscaling keep a cluster healthy.
+description: "Kubernetes workloads and scheduling: Deployments, StatefulSets, DaemonSets, affinity, taints, QoS, and autoscaling."
 tags:
   - Kubernetes
   - Workloads & Scheduling

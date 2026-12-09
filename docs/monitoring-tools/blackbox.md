@@ -1,7 +1,7 @@
 ---
 title: "Blackbox Exporter: Synthetic Checks for Endpoints"
 icon: lucide/scan-line
-description: Use Blackbox Exporter for synthetic monitoring checks, endpoint probes, configuration validation, practical improvements, and monitoring stack health checks.
+description: "Blackbox Exporter for synthetic monitoring: HTTP/TLS/TCP endpoint probes, config validation, and certificate expiry alerts."
 tags:
   - Monitoring
   - Synthetic Monitoring

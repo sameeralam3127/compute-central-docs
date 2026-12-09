@@ -1,7 +1,7 @@
 ---
 title: "Network Troubleshooting Toolkit: dig, curl, ss, mtr, tcpdump"
 icon: lucide/radar
-description: A layer-by-layer method for network problems — DNS, routing, ports, TLS, and HTTP — using dig, ip, mtr, nc, ss, curl, openssl, and tcpdump, with real scenarios.
+description: "Layer-by-layer network debugging across DNS, routing, ports, TLS, and HTTP using dig, ip, mtr, nc, ss, curl, openssl, and tcpdump."
 tags:
   - Networking
   - Troubleshooting

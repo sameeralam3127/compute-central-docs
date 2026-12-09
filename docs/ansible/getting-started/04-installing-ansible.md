@@ -1,7 +1,7 @@
 ---
 title: "How to Install Ansible on Linux, macOS, and Windows"
 icon: lucide/download
-description: "Install Ansible on Linux, macOS, or Windows (WSL) with pipx, uv, or a virtualenv, check which Python version you need, and fix externally-managed-environment."
+description: "Install Ansible on Linux, macOS, or Windows WSL using pipx, uv, or venv, check Python compatibility, and fix pip PEP 668 errors."
 tags:
   - Ansible
   - Getting Started

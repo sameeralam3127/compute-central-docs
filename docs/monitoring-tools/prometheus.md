@@ -1,7 +1,7 @@
 ---
 title: "Prometheus: Scrape Targets, PromQL, and Alert Rules"
 icon: lucide/flame
-description: Learn how Prometheus fits into a monitoring stack, including scrape targets, configuration files, alert examples, health checks, and practical improvements.
+description: "Prometheus in a monitoring stack: pull-based scrape targets, prometheus.yml, alert rules, health checks, and cardinality tips."
 tags:
   - Monitoring
   - Prometheus

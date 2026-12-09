@@ -1,7 +1,7 @@
 ---
 title: "Kubernetes Configuration and Packaging: Helm and Kustomize"
 icon: lucide/settings
-description: How Kubernetes workloads get configured and packaged — ConfigMaps, Secrets, injection patterns, Helm charts, Kustomize overlays, and external secret stores.
+description: "Kubernetes config and packaging: ConfigMaps, Secrets, env/volume injection, Helm charts, Kustomize overlays, and external secret stores."
 tags:
   - Kubernetes
   - Configuration & Packaging

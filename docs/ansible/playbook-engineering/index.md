@@ -9,7 +9,17 @@ tags:
 
 # Playbook Engineering
 
-The keywords that turn a flat task list into something closer to real software — grouped error handling, controlled inclusion, and tasks that run somewhere other than their "natural" target.
+The keywords that turn a flat task list into production-safe automation — grouped error handling, controlled task inclusion, privilege escalation, and asynchronous execution.
+
+## When to Reach for These Patterns
+
+| Pattern | Problem it solves | Guide |
+|---|---|---|
+| `block` / `rescue` / `always` | Roll back or clean up when a step fails mid-play | [Blocks, Rescue, and Always](01-blocks-rescue-always.md) |
+| `failed_when` / `changed_when` / `any_errors_fatal` | Control what counts as failure or halts a rollout | [Error Handling](02-error-handling.md) |
+| `import_tasks` vs `include_tasks` | Reuse task files statically at parse time or dynamically at run time | [Imports vs. Includes](03-imports-vs-includes.md) |
+| `delegate_to` / `become` | Run a task on a bastion or load balancer, or escalate privileges safely | [Delegation and Become](04-delegation-and-become.md) |
+| `async` / `poll` | Avoid SSH timeouts during long package installs or reboots | [Async and Poll](05-async-and-poll.md) |
 
 ## Read in this order
 
@@ -19,6 +29,6 @@ The keywords that turn a flat task list into something closer to real software �
 4. [Delegation and Become](04-delegation-and-become.md)
 5. [Async and Poll](05-async-and-poll.md)
 
-## Next
+## Next & Practice
 
-Continue to [Advanced Execution](../advanced-execution/index.md) for forks, strategy, and serial — the keywords that control rollout shape across a whole play.
+Continue to [Advanced Execution](../advanced-execution/index.md) for forks, strategy, and serial rollouts, or test your playbook design instincts in [Track Assessments](../../assessments/index.md).

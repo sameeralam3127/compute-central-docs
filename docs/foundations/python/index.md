@@ -1,7 +1,7 @@
 ---
 title: "Python for DevOps Automation: CLIs, APIs, AWS, and Testing"
 icon: lucide/code-xml
-description: Learn Python for DevOps and SRE automation — project setup with uv, CLI tools and subprocess, HTTP APIs with retries, AWS with boto3, config files, and testing.
+description: "Python for DevOps and SRE automation: uv setup, CLI tools with subprocess, HTTP APIs with retries, boto3 AWS scripts, and pytest."
 tags:
   - Python
   - Automation

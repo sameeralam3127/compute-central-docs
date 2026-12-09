@@ -1,7 +1,7 @@
 ---
 title: "Monitoring Stack Troubleshooting Guide"
 icon: lucide/life-buoy
-description: Troubleshoot a Prometheus, Grafana, Loki, Alertmanager, and Blackbox Exporter monitoring stack with practical checks for data, targets, logs, probes, and ports.
+description: "Troubleshoot Prometheus, Grafana, Loki, Alloy, Alertmanager, and Blackbox Exporter: fix down targets, empty panels, and port conflicts."
 tags:
   - Monitoring
   - Troubleshooting

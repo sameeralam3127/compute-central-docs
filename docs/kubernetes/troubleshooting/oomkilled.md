@@ -1,7 +1,7 @@
 ---
 title: "Kubernetes OOMKilled (Exit Code 137): Causes and Fixes"
 icon: lucide/memory-stick
-description: "Fix Kubernetes OOMKilled containers and exit code 137 — confirm the memory kill, size limits from real usage, tune runtimes, and tell OOM kills from evictions."
+description: "Fix Kubernetes OOMKilled (exit code 137): verify memory kills, right-size limits, tune JVM/Node runtimes, and check node evictions."
 tags:
   - Kubernetes
   - Troubleshooting

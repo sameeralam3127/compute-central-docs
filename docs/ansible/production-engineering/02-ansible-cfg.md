@@ -1,7 +1,7 @@
 ---
 title: "ansible.cfg Settings Explained"
 icon: lucide/settings
-description: "ansible.cfg configures Ansible, and only the first file found is used: ANSIBLE_CONFIG, then ./ansible.cfg, then ~/.ansible.cfg, then /etc/ansible/ansible.cfg."
+description: "How ansible.cfg is discovered (ANSIBLE_CONFIG, ./ansible.cfg, ~/.ansible.cfg, /etc/ansible) and the settings that matter in production."
 tags:
   - Ansible
   - Production

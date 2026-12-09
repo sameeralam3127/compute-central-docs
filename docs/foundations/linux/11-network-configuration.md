@@ -1,7 +1,7 @@
 ---
 title: "Linux Network Configuration: Netplan, nmcli, and ip"
 icon: lucide/network
-description: "Configure Linux networking on Ubuntu and RHEL: static IPs with Netplan or nmcli, netplan try vs apply, NIC speed and offloads, DNS servers, and the hostname."
+description: "Configure Linux networking on Ubuntu and RHEL: static IPs with Netplan or nmcli, netplan try vs apply, DNS, and hostnames."
 tags:
   - Linux
   - Networking

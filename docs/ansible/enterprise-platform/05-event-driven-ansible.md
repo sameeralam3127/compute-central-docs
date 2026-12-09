@@ -1,7 +1,7 @@
 ---
 title: "Event-Driven Ansible: Rulebook Example With Alertmanager"
 icon: lucide/zap
-description: "Event-Driven Ansible explained with a working rulebook: receive Prometheus Alertmanager alerts, restart a failed service automatically, and throttle safely."
+description: "Event-Driven Ansible with a working rulebook: receive Prometheus Alertmanager webhooks, trigger remediation, and throttle safely."
 tags:
   - Ansible
   - Enterprise Platform

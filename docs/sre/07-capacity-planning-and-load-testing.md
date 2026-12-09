@@ -1,7 +1,7 @@
 ---
 title: "Capacity Planning and Load Testing With k6 for SRE Teams"
 icon: lucide/trending-up
-description: Plan capacity with confidence — demand forecasting, headroom and N+1, finding bottlenecks, and load, stress, spike, and soak testing with k6 thresholds in CI.
+description: "Capacity planning and load testing: demand forecasting, N+1 headroom, bottlenecks, and k6 load, stress, spike, and soak tests in CI."
 tags:
   - SRE
   - Capacity Planning

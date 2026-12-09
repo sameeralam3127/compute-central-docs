@@ -1,5 +1,5 @@
 ---
-title: "Privacy Policy"
+title: "Privacy Policy: Cookies, Analytics & Data"
 icon: lucide/shield
 description: "What Compute Central collects, the optional Google Analytics cookies, how to change your cookie choice, and how to get in touch. No ads, no ad cookies."
 ---
@@ -39,6 +39,8 @@ Analytics is **opt-in**: the banner appears with analytics unchecked, and no ana
 |---|---|---|
 | This site | Remembers your cookie choice, so the banner stops asking | As soon as you answer the banner |
 | Google Analytics | Tells repeat visits apart and measures which pages get read | Only after you accept analytics |
+
+Browser `localStorage` is also used solely on your own device to remember optional lesson completion checkboxes (`cc-progress-v1`); it is never transmitted to any server.
 
 Your browser can block or delete any of these. Nothing on the site breaks if you do.
 

@@ -1,4 +1,45 @@
+# Crawl rules for traditional search engines and AI search/answer engines.
 User-agent: *
 Allow: /
+Disallow: /search.json
+Disallow: /redirect.json
+Disallow: /objects.inv
 
+# Traditional search crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# AI search & retrieval crawlers (GEO / citation visibility)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Sitemaps & AI index
+# llms.txt: https://computecentral.in/llms.txt
 Sitemap: https://computecentral.in/sitemap.xml

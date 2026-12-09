@@ -1,7 +1,7 @@
 ---
 title: "Linux Users, sudo, and SSH Hardening for Servers"
 icon: lucide/key-round
-description: Manage Linux users, groups, and service accounts, write safe sudoers rules, set up key-based SSH, harden sshd, add a firewall, and ban brute-force attempts.
+description: "Manage Linux users and service accounts, write safe sudoers rules, configure key-based SSH, harden sshd, and set up firewalls."
 tags:
   - Linux
   - Security

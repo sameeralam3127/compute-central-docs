@@ -1,7 +1,7 @@
 ---
 title: "Kubernetes Pod Startup Errors: Triage Guide"
 icon: lucide/box
-description: "Triage Kubernetes pods that won't start — map Pending, ImagePullBackOff, CrashLoopBackOff, OOMKilled, and Init errors to the layer at fault and the right fix."
+description: "Triage Kubernetes pod startup errors: map Pending, ImagePullBackOff, CrashLoopBackOff, OOMKilled, and Init failures to fixes."
 tags:
   - Kubernetes
   - Troubleshooting

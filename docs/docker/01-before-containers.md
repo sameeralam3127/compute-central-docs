@@ -1,7 +1,7 @@
 ---
 title: "How Applications Ran Before Containers"
 icon: lucide/server
-description: "Understand how applications ran before containers: physical servers, monoliths, processes, dependencies, configuration, ports, data, and deployment conflicts."
+description: "How apps ran before containers: physical servers, monoliths, dependency conflicts, port collisions, and shared environments."
 tags:
   - Docker
   - Why Containers Exist

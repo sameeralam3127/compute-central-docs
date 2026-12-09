@@ -1,7 +1,7 @@
 ---
 title: "Kubernetes Pod Stuck in Pending: FailedScheduling Fixes"
 icon: lucide/hourglass
-description: "Fix Kubernetes pods stuck in Pending — decode FailedScheduling messages for CPU and memory, taints, affinity, unbound PVCs, topology spread, and autoscaling."
+description: "Fix Kubernetes Pending pods: decode FailedScheduling errors for CPU/memory, taints, affinity, unbound PVCs, and autoscaling."
 tags:
   - Kubernetes
   - Troubleshooting

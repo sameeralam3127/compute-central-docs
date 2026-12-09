@@ -57,4 +57,4 @@ Compute Central isn't sponsored by, affiliated with, or endorsed by any vendor m
 
 ## Report an Error
 
-If you find a technical mistake or an outdated command, reach out through [GitHub](https://github.com/sameeralam3127) or [Medium](https://medium.com/@sameeralam3127) with the page URL and what's wrong. Corrections are welcome and appreciated.
+If you find a technical mistake or an outdated command, reach out through [GitHub](https://github.com/sameeralam3127) or [Medium](https://medium.com/@sameeralam3127) with the page URL and what's wrong. Corrections are welcome and appreciated. See the [Privacy Policy](../privacy.md) for how optional analytics and browser-local progress storage work.

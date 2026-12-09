@@ -1,7 +1,7 @@
 ---
 title: "DNS for DevOps: Resolution, Records, TTLs, and Debugging"
 icon: lucide/signpost
-description: Understand DNS end to end — recursive and authoritative servers, record types, TTLs and caching, Linux resolvers, Kubernetes ndots, safe migrations, and dig.
+description: "DNS end to end: recursive and authoritative resolvers, record types, TTL caching, Linux systemd-resolved, Kubernetes ndots, and dig."
 tags:
   - Networking
   - DNS

@@ -1,7 +1,7 @@
 ---
 title: "Python CI/CD With GitHub Actions: FastAPI to Production"
 icon: lucide/code
-description: Complete CI/CD pipeline for a Python FastAPI web app with GitHub Actions — pytest, ruff linting, multi-stage Docker image, push to Docker Hub, and deployment.
+description: "Complete Python FastAPI CI/CD pipeline with GitHub Actions: ruff linting, pytest, slim Docker image, registry push, and deploy."
 tags:
   - CI/CD
   - GitHub Actions

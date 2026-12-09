@@ -1,7 +1,7 @@
 ---
 title: "AI Observability: Monitoring LLMs, Agents, and GPUs"
 icon: lucide/activity
-description: "LLM and AI observability in production: time to first token, tokens and cost, GPU saturation, OpenTelemetry GenAI traces, vLLM and DCGM metrics, and alerts."
+description: "Production AI observability: time to first token, token cost, GPU saturation, OpenTelemetry GenAI traces, vLLM/DCGM metrics, and alerts."
 tags:
   - AI
   - Observability

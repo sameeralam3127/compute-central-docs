@@ -1,7 +1,7 @@
 ---
 title: "Kubernetes Outages: 11 Real Postmortems and the Fix for Each"
 icon: lucide/siren
-description: "Eleven real Kubernetes outages, from Reddit's Pi Day to OpenAI's API server overload and IngressNightmare: what broke, and what to check in your own cluster."
+description: "Eleven real Kubernetes outages (Pi Day, OpenAI API overload, IngressNightmare): root causes and concrete cluster checks."
 tags:
   - Kubernetes
   - Case Studies

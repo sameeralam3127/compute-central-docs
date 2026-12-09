@@ -1,7 +1,7 @@
 ---
 title: "Track Assessments and DevOps Knowledge Checks"
 icon: lucide/check-circle-2
-description: Test your understanding across Linux, Docker, Kubernetes, AWS, Terraform, Ansible, CI/CD, Monitoring, SRE, Security, and AI Engineering with interactive quizzes.
+description: "Interactive knowledge checks across Linux, Docker, Kubernetes, AWS, Terraform, Ansible, CI/CD, Monitoring, SRE, Security, and AI."
 tags:
   - Assessments
   - Quizzes
