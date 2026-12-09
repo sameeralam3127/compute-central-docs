@@ -155,4 +155,4 @@ web01                      : ok=3    changed=0    unreachable=0    failed=0    s
 
 ## Next
 
-Continue to [Core Concepts](../core-concepts/index.md) to build the vocabulary behind every line you just wrote — inventory, modules, tasks, and variables.
+Continue to [YAML Essentials](07-yaml-essentials.md) and [YAML → Python Mental Model](08-yaml-to-python-mental-model.md), or move straight into [Core Concepts](../core-concepts/index.md) to build the vocabulary behind every line you just wrote.

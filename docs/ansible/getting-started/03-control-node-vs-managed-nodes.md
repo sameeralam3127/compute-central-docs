@@ -56,7 +56,7 @@ This asymmetry is the whole point of "agentless": you don't install or maintain 
 
 - Trying to install Ansible on every managed node "to be safe" — this defeats the agentless model and adds nothing; only the control node needs it.
 - Assuming a managed node needs network access to the public internet — it only needs to be reachable from the control node over SSH (or WinRM), and vice versa.
-- Forgetting that a bare cloud image or minimal container might not have Python 3 at all — covered in [YAML → Python Mental Model](../yaml-and-execution-model/02-yaml-to-python-mental-model.md) and the `raw` module comparison in [command vs. shell vs. raw vs. script](../modules/01-command-vs-shell-vs-raw-vs-script.md).
+- Forgetting that a bare cloud image or minimal container might not have Python 3 at all — covered in [YAML → Python Mental Model](08-yaml-to-python-mental-model.md) and the `raw` module comparison in [command vs. shell vs. raw vs. script](../modules/01-command-vs-shell-vs-raw-vs-script.md).
 
 ## Interview Questions
 

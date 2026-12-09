@@ -275,7 +275,7 @@ Declarative, idempotent automation is what makes "just run the playbook again" a
 
 ## Next Lesson
 
-That completes Core Concepts. Continue to [YAML & Execution Model](../yaml-and-execution-model/index.md) to see what happens between your YAML and a module running on a host, or jump to [Interview Prep: Core Concepts](../interview-prep/01-core-concepts-questions.md) for the leveled version of the questions above.
+That completes Core Concepts. Continue to [Variables & Data](../variables-and-data/index.md) to see every variable source and precedence rule, or jump to [Interview Prep: Core Concepts](../interview-prep/01-core-concepts-questions.md) for the leveled version of the questions above.
 
 ## Related
 

@@ -73,7 +73,7 @@ Try your own numbers against the same rules the controllers use:
 - [Rolling update calculator](workloads-and-scheduling/01-deployment-strategies.md#rollingupdate-tuned) — what `maxSurge` and `maxUnavailable` resolve to, step by step
 - [HPA replica calculator](workloads-and-scheduling/06-autoscaling.md#horizontalpodautoscaler-autoscalingv2) — desired replicas, the tolerance band, and scaling speed limits
 - [Forbidden error to RBAC](security/02-rbac.md#reading-a-forbidden-error) — paste a `Forbidden` error and get the least-privilege Role, binding, and `kubectl auth can-i` check
-- [Resource quantity converter](quick-reference/05-resource-units-and-ports-cheat-sheet.md) — see what `500m`, `512Mi`, or `1G` really mean, and catch `512m` of memory
+- [Resource quantity converter](quick-reference/index.md#resource-units-ports-and-lifecycle) — see what `500m`, `512Mi`, or `1G` really mean, and catch `512m` of memory
 
 ## What Changed Recently
 

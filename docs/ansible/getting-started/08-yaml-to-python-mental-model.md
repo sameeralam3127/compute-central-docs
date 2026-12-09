@@ -125,7 +125,7 @@ This closes off template injection: a compromised API or a crafted file on a man
 
 - Saying "Ansible compiles YAML to Python" in an interview — it's a red flag to anyone who knows the real pipeline. Say "YAML parses into Python data structures that the engine acts on" instead.
 - Assuming a Jinja2 expression is evaluated *during* YAML parsing — it's a distinct, later stage.
-- Assuming the module runs using the **control node's** Python — it runs using the **managed node's** interpreter (see [Architecture and Execution](../getting-started/02-architecture-and-execution.md)).
+- Assuming the module runs using the **control node's** Python — it runs using the **managed node's** interpreter (see [Architecture and Execution](02-architecture-and-execution.md)).
 
 ## Interview Questions
 
@@ -137,4 +137,4 @@ See [Interview Prep: Architecture & Performance](../interview-prep/02-architectu
 
 ## Next
 
-Continue to [Variables & Data](../variables-and-data/index.md) to see how the "parsed task data" stage resolves `{{ variable }}` values before Jinja2 ever runs.
+Continue to [Core Concepts](../core-concepts/index.md) to build the vocabulary behind every line in a playbook — inventory, modules, tasks, conditionals, loops, and idempotency.

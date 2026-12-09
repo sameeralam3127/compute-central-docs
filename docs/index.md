@@ -13,11 +13,12 @@ hide:
     <p class="cc-hero-lead">Practical, lab-tested guides for the infrastructure you actually run — <strong>Linux, networking, containers, Kubernetes, cloud, automation, CI/CD, reliability, and security</strong>, explained from first principles all the way to production.</p>
     <div class="cc-hero-actions">
       <a class="md-button md-button--primary" href="foundations/">Start with the foundations <span aria-hidden="true">→</span></a>
-      <a class="md-button" href="#learning-tracks">Explore all tracks</a>
+      <a class="md-button" href="tools/">Interactive tools &amp; labs</a>
+      <a class="md-button" href="assessments/">Skill checks</a>
     </div>
     <ul class="cc-hero-points">
-      <li>Free to read</li>
-      <li>Hands-on labs and case studies</li>
+      <li>Free to read · browser progress tracking</li>
+      <li>15 interactive simulators &amp; 35+ labs</li>
       <li>Updated September 2026</li>
     </ul>
   </div>
@@ -37,7 +38,7 @@ hide:
 <div class="cc-stats" markdown>
 
 <div class="cc-stat" markdown>
-**0**{: .cc-stat-number data-count="340" data-suffix="+" }
+**0**{: .cc-stat-number data-count="370" data-suffix="+" }
 <span>Guides and lab-tested chapters</span>
 </div>
 
@@ -47,8 +48,8 @@ hide:
 </div>
 
 <div class="cc-stat" markdown>
-**0**{: .cc-stat-number data-count="20" }
-<span>Hands-on labs and case studies</span>
+**0**{: .cc-stat-number data-count="35" data-suffix="+" }
+<span>Hands-on labs, projects, and case studies</span>
 </div>
 
 <div class="cc-stat" markdown>
@@ -56,6 +57,14 @@ hide:
 <span>Notes and lessons collected since</span>
 </div>
 
+</div>
+
+<div class="cc-progress-dashboard" data-cc-progress-dashboard data-cc-total-lessons="360" hidden>
+  <div>
+    <strong>Your Learning Progress</strong><br>
+    <span data-cc-progress-summary>Loading your browser progress…</span>
+  </div>
+  <button type="button" class="cc-progress-reset" data-cc-progress-reset hidden>Reset progress</button>
 </div>
 
 ## Learning tracks
@@ -77,81 +86,81 @@ Pick a track, or filter by what you're working on. Every track stands on its own
 
 <div class="cc-card-grid" data-cc-reveal markdown>
 
-<a class="cc-card" href="foundations/" data-cc-tags="foundations automation">
+<a class="cc-card" href="foundations/" data-cc-tags="foundations automation" data-cc-track="foundations" data-cc-total="37">
   <span class="cc-card-icon">:lucide-graduation-cap:</span>
   <strong>DevOps Foundations</strong>
   <span class="cc-card-desc">Linux administration, shell scripting, networking from TCP to TLS, Git workflows, and Python automation.</span>
-  <span class="cc-card-meta">5 tracks · 37 guides</span>
+  <span class="cc-card-meta">5 tracks · 38 pages</span>
 </a>
 
-<a class="cc-card" href="docker/" data-cc-tags="containers">
+<a class="cc-card" href="docker/" data-cc-tags="containers" data-cc-track="docker" data-cc-total="26">
   <span class="cc-card-icon">:lucide-container:</span>
   <strong>Docker and Linux Containers</strong>
   <span class="cc-card-desc">From namespaces and cgroups to images, networking, storage, Compose, Podman, and production troubleshooting.</span>
   <span class="cc-card-meta">25 chapters + quick reference</span>
 </a>
 
-<a class="cc-card" href="kubernetes/" data-cc-tags="containers operations">
+<a class="cc-card" href="kubernetes/" data-cc-tags="containers operations" data-cc-track="kubernetes" data-cc-total="114">
   <span class="cc-card-icon">:lucide-ship-wheel:</span>
   <strong>Kubernetes and OpenShift</strong>
-  <span class="cc-card-desc">Core objects, networking and Gateway API, security, GitOps, labs, case studies, and interview prep.</span>
-  <span class="cc-card-meta">17 sections · 108 pages</span>
+  <span class="cc-card-desc">Core objects, networking and Gateway API, security, GitOps, AI workloads, labs, case studies, and interview prep.</span>
+  <span class="cc-card-meta">18 sections · 115 pages</span>
 </a>
 
-<a class="cc-card" href="cloud/" data-cc-tags="cloud operations">
+<a class="cc-card" href="cloud/" data-cc-tags="cloud operations" data-cc-track="cloud" data-cc-total="12">
   <span class="cc-card-icon">:fontawesome-brands-aws:</span>
   <strong>Cloud Engineering on AWS</strong>
   <span class="cc-card-desc">Accounts and IAM, VPC networking, EC2, load balancing, S3, ECS and EKS, databases, CloudWatch, security, and cost.</span>
   <span class="cc-card-meta">12 guides</span>
 </a>
 
-<a class="cc-card" href="terraform/" data-cc-tags="automation cloud">
+<a class="cc-card" href="terraform/" data-cc-tags="automation cloud" data-cc-track="terraform" data-cc-total="16">
   <span class="cc-card-icon">:lucide-layers:</span>
   <strong>Terraform</strong>
-  <span class="cc-card-desc">Infrastructure as code from a first project to remote state, modules, environments, testing, and CI/CD.</span>
-  <span class="cc-card-meta">8 guides</span>
+  <span class="cc-card-desc">Infrastructure as code from a first project to remote state, modules, environments, testing, CI/CD, and a full AWS web app build.</span>
+  <span class="cc-card-meta">8 guides + 8-step AWS project</span>
 </a>
 
-<a class="cc-card" href="ansible/" data-cc-tags="automation">
+<a class="cc-card" href="ansible/" data-cc-tags="automation" data-cc-track="ansible" data-cc-total="99">
   <span class="cc-card-icon">:lucide-workflow:</span>
   <strong>Ansible Automation</strong>
   <span class="cc-card-desc">Playbooks, roles, collections, custom modules, Vault, Molecule, and real deployment case studies.</span>
-  <span class="cc-card-meta">17 sections · 104 pages</span>
+  <span class="cc-card-meta">16 sections · 100 pages</span>
 </a>
 
-<a class="cc-card" href="cicd/" data-cc-tags="delivery security">
+<a class="cc-card" href="cicd/" data-cc-tags="delivery security" data-cc-track="cicd" data-cc-total="14">
   <span class="cc-card-icon">:lucide-infinity:</span>
   <strong>CI/CD Pipelines and Code Quality</strong>
   <span class="cc-card-desc">GitHub Actions, GitLab CI, Jenkins, and ArgoCD, plus SonarQube quality gates and scanners that keep every change clean.</span>
   <span class="cc-card-meta">15 guides</span>
 </a>
 
-<a class="cc-card" href="monitoring-tools/" data-cc-tags="operations">
+<a class="cc-card" href="monitoring-tools/" data-cc-tags="operations" data-cc-track="monitoring-tools" data-cc-total="11">
   <span class="cc-card-icon">:lucide-activity:</span>
   <strong>Monitoring and Observability</strong>
   <span class="cc-card-desc">A complete local lab with Prometheus, Grafana, Alertmanager, Loki and Grafana Alloy, OpenTelemetry, and synthetic checks.</span>
   <span class="cc-card-meta">12 guides</span>
 </a>
 
-<a class="cc-card" href="sre/" data-cc-tags="operations">
+<a class="cc-card" href="sre/" data-cc-tags="operations" data-cc-track="sre" data-cc-total="7">
   <span class="cc-card-icon">:lucide-life-buoy:</span>
   <strong>Site Reliability Engineering</strong>
   <span class="cc-card-desc">SLOs and error budgets, burn-rate alerting, incident response, postmortems, on-call, toil, and capacity planning.</span>
   <span class="cc-card-meta">7 guides</span>
 </a>
 
-<a class="cc-card" href="security/" data-cc-tags="security delivery">
+<a class="cc-card" href="security/" data-cc-tags="security delivery" data-cc-track="security" data-cc-total="6">
   <span class="cc-card-icon">:lucide-shield-check:</span>
   <strong>Security and DevSecOps</strong>
   <span class="cc-card-desc">Threat modeling, Vault, supply chain security with Sigstore, scanning, zero trust identity, and hardening.</span>
   <span class="cc-card-meta">6 guides</span>
 </a>
 
-<a class="cc-card" href="ai-guide/" data-cc-tags="ai">
+<a class="cc-card" href="ai-guide/" data-cc-tags="ai" data-cc-track="ai-guide" data-cc-total="18">
   <span class="cc-card-icon">:lucide-brain:</span>
   <strong>AI Engineering</strong>
-  <span class="cc-card-desc">LLM fundamentals, RAG, tools and MCP, agents, and evaluation for platform and DevOps teams.</span>
-  <span class="cc-card-meta">5 guides</span>
+  <span class="cc-card-desc">LLM fundamentals, RAG, tools, MCP and A2A protocols, observability, evaluation, and 12 hands-on agent labs.</span>
+  <span class="cc-card-meta">6 guides + 12 agent labs</span>
 </a>
 
 </div>
@@ -174,19 +183,19 @@ Most readers move left to right — but jump in wherever your work is today.
 
 <div class="cc-news" data-cc-reveal markdown>
 
+<a class="cc-news-item" href="tools/">
+  <span class="cc-badge">Portal</span>
+  <span class="cc-news-text"><strong>Interactive Tools &amp; Labs Hub</strong><span>All 15 interactive calculators and simulators plus 35+ hands-on labs and outage postmortems in one filterable directory.</span></span>
+</a>
+
+<a class="cc-news-item" href="assessments/">
+  <span class="cc-badge">Portal</span>
+  <span class="cc-news-text"><strong>Track Assessments &amp; Skill Checks</strong><span>Interactive end-of-track quizzes across all 11 learning tracks, plus browser-saved lesson completion progress.</span></span>
+</a>
+
 <a class="cc-news-item" href="kubernetes/case-studies/07-real-world-outages-and-lessons/">
   <span class="cc-badge">New</span>
   <span class="cc-news-text"><strong>Real outages, real fixes</strong><span>Eleven Kubernetes postmortems and nine automation outages, each with what to check in your own setup.</span></span>
-</a>
-
-<a class="cc-news-item" href="ansible/variables-and-data/02-variable-precedence/">
-  <span class="cc-badge">New</span>
-  <span class="cc-news-text"><strong>Interactive tools</strong><span>Variable precedence checker, serial planner, curl to uri, RBAC from a Forbidden error, rollout and HPA calculators.</span></span>
-</a>
-
-<a class="cc-news-item" href="foundations/">
-  <span class="cc-badge">New</span>
-  <span class="cc-news-text"><strong>DevOps Foundations</strong><span>Linux, networking, Git, and Python automation tracks, plus an expanded shell scripting course.</span></span>
 </a>
 
 <a class="cc-news-item" href="sre/">
@@ -195,6 +204,44 @@ Most readers move left to right — but jump in wherever your work is today.
 </a>
 
 </div>
+
+## Learning paths by role
+
+Follow a curated role track from start to finish, or mark guides completed as you go.
+
+=== ":lucide-user-plus: Junior DevOps Engineer"
+
+    1. [Linux for DevOps](foundations/linux/index.md) and [Networking](foundations/networking/index.md)
+    2. [Git Workflows](foundations/git/index.md) and [Shell Scripting](foundations/shell-scripting/index.md)
+    3. [Docker and Linux Containers](docker/index.md) (finish with the [Caddy Web App Lab](docker/14-caddy-web-app-lab.md))
+    4. [CI/CD Pipelines](cicd/index.md) and [Track Assessments](assessments/index.md)
+
+=== ":lucide-ship-wheel: Kubernetes & Platform Engineer"
+
+    1. [Kubernetes Getting Started](kubernetes/getting-started/index.md) → [Core Concepts](kubernetes/core-concepts/index.md)
+    2. [Workloads & Scheduling](kubernetes/workloads-and-scheduling/index.md), [Networking & Gateway API](kubernetes/networking/index.md), and [Security & RBAC](kubernetes/security/index.md)
+    3. [CI/CD & GitOps](kubernetes/cicd-and-gitops/index.md) and [Production Engineering](kubernetes/production-engineering/index.md)
+    4. Practice with [Local Cluster Labs](kubernetes/labs/index.md) and [Real Outages](kubernetes/case-studies/07-real-world-outages-and-lessons.md)
+
+=== ":lucide-life-buoy: Site Reliability Engineer (SRE)"
+
+    1. [Linux Performance Troubleshooting](foundations/linux/07-performance-troubleshooting.md) and [Network Troubleshooting](foundations/networking/05-network-troubleshooting-toolkit.md)
+    2. [Monitoring & Observability Lab](monitoring-tools/overview.md) (Prometheus, Grafana, Loki, Alertmanager)
+    3. [SLIs, SLOs & Error Budgets](sre/01-slis-slos-and-error-budgets.md) → [Burn-Rate Alerting](sre/02-alerting-on-slos.md) → [Incident Response](sre/03-incident-response.md)
+    4. [Kubernetes Troubleshooting](kubernetes/troubleshooting/index.md) and [Load Testing](sre/07-capacity-planning-and-load-testing.md)
+
+=== ":lucide-cloud: Cloud & IaC Engineer"
+
+    1. [AWS Accounts & IAM](cloud/aws/01-accounts-cli-and-organizations.md) → [VPC Networking](cloud/aws/03-vpc-networking.md) → [ECS & EKS](cloud/aws/07-containers-ecs-and-eks.md)
+    2. [Terraform Fundamentals](terraform/overview.md) → [State & Modules](terraform/modules.md) → [Web App on AWS Project](terraform/aws-web-app/index.md)
+    3. [Ansible Production Engineering](ansible/production-engineering/index.md) and [Secrets Management With Vault](security/02-secrets-management-with-vault.md)
+
+=== ":lucide-brain: AI Platform Engineer"
+
+    1. [AI Engineering Guide](ai-guide/index.md) → [LLM Fundamentals](ai-guide/llm-fundamentals.md) → [AI Agents](ai-guide/ai-agents.md)
+    2. [12 AI Agent Labs](ai-guide/agent-labs/index.md) (MCP server/client, evals, prompt injection, A2A)
+    3. [AI Observability](ai-guide/ai-observability.md) and [AI Evaluation](ai-guide/ai-evaluation.md)
+    4. [GPUs & vLLM on Kubernetes](kubernetes/ai-workloads/index.md)
 
 ## Learning paths by goal
 
@@ -234,7 +281,7 @@ Pick the goal closest to yours — each tab is a short, ordered route through th
 
 === ":lucide-brain: Understand AI engineering basics"
 
-    Start with the [AI Engineering Guide](ai-guide/index.md), then [LLM fundamentals](ai-guide/llm-fundamentals.md) and [AI evaluation](ai-guide/ai-evaluation.md).
+    Start with the [AI Engineering Guide](ai-guide/index.md), then [LLM fundamentals](ai-guide/llm-fundamentals.md), [AI agents](ai-guide/ai-agents.md), [AI observability](ai-guide/ai-observability.md), [AI evaluation](ai-guide/ai-evaluation.md), and the [12 hands-on Agent Labs](ai-guide/agent-labs/index.md).
 
 ## How to use this site
 
@@ -260,6 +307,7 @@ Start with the topic you need, then follow the examples in a local or test envir
     - **SRE** — [Overview](sre/index.md), [SLOs](sre/01-slis-slos-and-error-budgets.md), [alerting](sre/02-alerting-on-slos.md), [incident response](sre/03-incident-response.md), [postmortems](sre/04-postmortems.md), [on-call](sre/05-on-call.md)
     - **Security** — [Overview](security/index.md), [threat modeling](security/01-devsecops-and-threat-modeling.md), [Vault](security/02-secrets-management-with-vault.md), [supply chain](security/03-software-supply-chain-security.md), [scanning](security/04-container-and-iac-scanning.md), [zero trust](security/05-identity-and-zero-trust.md)
     - **AI Engineering** — [Guide](ai-guide/index.md), [LLM fundamentals](ai-guide/llm-fundamentals.md), [AI agents](ai-guide/ai-agents.md), [evaluation](ai-guide/ai-evaluation.md), [agent labs](ai-guide/agent-labs/index.md), [MCP server](ai-guide/agent-labs/04-build-an-mcp-server.md), [A2A](ai-guide/agent-labs/10-a2a-protocol.md)
+    - **Practice & Review** — [Interactive Tools & Labs Hub](tools/index.md), [Track Assessments](assessments/index.md)
 
 ## About
 

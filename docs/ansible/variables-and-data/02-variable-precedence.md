@@ -198,7 +198,7 @@ See [Interview Prep: Core Concepts](../interview-prep/01-core-concepts-questions
 
 ## Related
 
-- [Variable precedence cheat sheet](../quick-reference/03-variable-precedence-cheat-sheet.md)
+- [Variable precedence cheat sheet](../quick-reference/index.md#variable-precedence)
 
 ## Next
 

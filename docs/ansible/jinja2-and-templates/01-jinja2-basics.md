@@ -17,7 +17,7 @@ tags:
 
 ## Mental Model
 
-Every `{{ expression }}` in a playbook is rendered by the Jinja2 templating engine, **after** YAML parsing has already turned the file into Python data structures (see [YAML → Python Mental Model](../yaml-and-execution-model/02-yaml-to-python-mental-model.md)). YAML has no idea Jinja2 exists — it just sees an ordinary string that happens to contain `{{ }}` characters; Ansible renders it in a separate, later pass.
+Every `{{ expression }}` in a playbook is rendered by the Jinja2 templating engine, **after** YAML parsing has already turned the file into Python data structures (see [YAML → Python Mental Model](../getting-started/08-yaml-to-python-mental-model.md)). YAML has no idea Jinja2 exists — it just sees an ordinary string that happens to contain `{{ }}` characters; Ansible renders it in a separate, later pass.
 
 ## Minimal Example
 

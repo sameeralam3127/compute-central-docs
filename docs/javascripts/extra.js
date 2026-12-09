@@ -2,6 +2,67 @@
 (function () {
   "use strict";
 
+  /* ---------------------------------------------------------------------------
+     Client-side learning progress (pure helpers exported under Node for tests)
+     ------------------------------------------------------------------------- */
+
+  var PROGRESS_KEY = "cc-progress-v1";
+
+  function normalizeLessonPath(url) {
+    var clean = String(url || "").split("?")[0].split("#")[0].trim();
+    clean = clean.replace(/^\/+/, "").replace(/index\.html$/, "");
+    if (clean && clean.charAt(clean.length - 1) !== "/") clean += "/";
+    return clean;
+  }
+
+  function trackFromPath(path) {
+    var norm = normalizeLessonPath(path);
+    var idx = norm.indexOf("/");
+    return idx === -1 ? norm : norm.slice(0, idx);
+  }
+
+  function toggleCompletedPath(list, path) {
+    var norm = normalizeLessonPath(path);
+    if (!norm) return list.slice();
+    var out = [];
+    var found = false;
+    list.forEach(function (item) {
+      var n = normalizeLessonPath(item);
+      if (!n) return;
+      if (n === norm) found = true;
+      else if (out.indexOf(n) === -1) out.push(n);
+    });
+    if (!found) out.push(norm);
+    out.sort();
+    return out;
+  }
+
+  function countByTrack(list) {
+    var tracks = {};
+    var seen = {};
+    list.forEach(function (item) {
+      var norm = normalizeLessonPath(item);
+      if (!norm || seen[norm]) return;
+      seen[norm] = true;
+      var t = trackFromPath(norm);
+      if (t) tracks[t] = (tracks[t] || 0) + 1;
+    });
+    return { total: Object.keys(seen).length, tracks: tracks };
+  }
+
+  if (typeof module === "object" && module.exports) {
+    module.exports = {
+      progress: {
+        normalizeLessonPath: normalizeLessonPath,
+        trackFromPath: trackFromPath,
+        toggleCompletedPath: toggleCompletedPath,
+        countByTrack: countByTrack
+      }
+    };
+  }
+
+  if (typeof window === "undefined" || typeof document === "undefined") return;
+
   var reduceMotion =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -309,46 +370,52 @@
   }
 
   /* ---------------------------------------------------------------------------
-     Track filter chips
+     Track and catalog filter chips
      ------------------------------------------------------------------------- */
 
   function setupFilter() {
-    var bar = document.querySelector("[data-cc-filter]");
-    if (!bar) return;
+    var bars = document.querySelectorAll("[data-cc-filter]");
+    if (!bars.length) return;
 
-    var cards = Array.prototype.slice.call(document.querySelectorAll(".cc-card[data-cc-tags]"));
-    var buttons = Array.prototype.slice.call(bar.querySelectorAll("button[data-cc-value]"));
-    var count = bar.querySelector("[data-cc-count]");
+    bars.forEach(function (bar) {
+      var scopeSel = bar.getAttribute("data-cc-scope");
+      var scope = scopeSel ? document.querySelector(scopeSel) : document;
+      if (!scope) return;
+      var unit = bar.getAttribute("data-cc-unit") || "track";
+      var cards = Array.prototype.slice.call(scope.querySelectorAll(".cc-card[data-cc-tags]"));
+      var buttons = Array.prototype.slice.call(bar.querySelectorAll("button[data-cc-value]"));
+      var count = bar.querySelector("[data-cc-count]");
 
-    function apply(value) {
-      var shown = 0;
-      buttons.forEach(function (button) {
-        button.setAttribute("aria-pressed", button.getAttribute("data-cc-value") === value ? "true" : "false");
-      });
-      cards.forEach(function (card) {
-        var tags = card.getAttribute("data-cc-tags").split(/\s+/);
-        var show = value === "all" || tags.indexOf(value) !== -1;
-        card.classList.toggle("cc-filtered-out", !show);
-        card.classList.remove("cc-pop");
-        if (show) {
-          if (!reduceMotion) {
-            void card.offsetWidth; // restart the entrance animation
-            card.style.setProperty("--cc-delay", shown * 40 + "ms");
-            card.classList.add("cc-pop");
+      function apply(value) {
+        var shown = 0;
+        buttons.forEach(function (button) {
+          button.setAttribute("aria-pressed", button.getAttribute("data-cc-value") === value ? "true" : "false");
+        });
+        cards.forEach(function (card) {
+          var tags = card.getAttribute("data-cc-tags").split(/\s+/);
+          var show = value === "all" || tags.indexOf(value) !== -1;
+          card.classList.toggle("cc-filtered-out", !show);
+          card.classList.remove("cc-pop");
+          if (show) {
+            if (!reduceMotion) {
+              void card.offsetWidth; // restart the entrance animation
+              card.style.setProperty("--cc-delay", shown * 40 + "ms");
+              card.classList.add("cc-pop");
+            }
+            shown += 1;
           }
-          shown += 1;
-        }
-      });
-      if (count) count.textContent = shown + (shown === 1 ? " track" : " tracks");
-    }
+        });
+        if (count) count.textContent = shown + " " + (shown === 1 ? unit : unit + "s");
+      }
 
-    buttons.forEach(function (button) {
-      button.addEventListener("click", function () {
-        apply(button.getAttribute("data-cc-value"));
+      buttons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          apply(button.getAttribute("data-cc-value"));
+        });
       });
+
+      bar.hidden = false;
     });
-
-    bar.hidden = false;
   }
 
   /* ---------------------------------------------------------------------------
@@ -715,6 +782,151 @@
   }
 
   /* ---------------------------------------------------------------------------
+     Client-side learning progress UI
+     ------------------------------------------------------------------------- */
+
+  function readProgress() {
+    try {
+      var raw = window.localStorage.getItem(PROGRESS_KEY);
+      if (!raw) return [];
+      var parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function writeProgress(list) {
+    try {
+      window.localStorage.setItem(PROGRESS_KEY, JSON.stringify(list));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function renderProgressCards(stats) {
+    var cards = document.querySelectorAll(".cc-card[data-cc-track][data-cc-total]");
+    cards.forEach(function (card) {
+      var existing = card.querySelector(".cc-card-progress");
+      if (existing) existing.remove();
+      if (!stats.total) return;
+
+      var track = card.getAttribute("data-cc-track");
+      var total = parseInt(card.getAttribute("data-cc-total"), 10);
+      if (!track || !total) return;
+      var done = Math.min(stats.tracks[track] || 0, total);
+      var pct = Math.round((done / total) * 100);
+
+      var wrap = document.createElement("div");
+      wrap.className = "cc-card-progress";
+
+      var bar = document.createElement("div");
+      bar.className = "cc-card-progress-bar";
+      var fill = document.createElement("div");
+      fill.className = "cc-card-progress-fill";
+      fill.style.width = pct + "%";
+      bar.appendChild(fill);
+
+      var label = document.createElement("span");
+      label.className = "cc-card-progress-label";
+      label.textContent = done + " / " + total + " completed (" + pct + "%)";
+
+      wrap.appendChild(bar);
+      wrap.appendChild(label);
+      var meta = card.querySelector(".cc-card-meta");
+      if (meta) card.insertBefore(wrap, meta);
+      else card.appendChild(wrap);
+    });
+  }
+
+  function renderProgressDashboard(stats) {
+    var dash = document.querySelector("[data-cc-progress-dashboard]");
+    if (!dash) return;
+    var alwaysShow = dash.hasAttribute("data-cc-always-show");
+    if (!stats.total && !alwaysShow) {
+      dash.hidden = true;
+      return;
+    }
+    dash.hidden = false;
+
+    var totalLessons = parseInt(dash.getAttribute("data-cc-total-lessons") || "360", 10);
+    var summary = dash.querySelector("[data-cc-progress-summary]");
+    var resetBtn = dash.querySelector("[data-cc-progress-reset]");
+    if (summary) {
+      var pct = totalLessons ? Math.round((stats.total / totalLessons) * 100) : 0;
+      summary.textContent = stats.total
+        ? stats.total + " of " + totalLessons + " guides completed (" + pct + "%). Saved locally in this browser."
+        : "No guides marked complete yet. Open any guide and click \"Mark as completed\" at the bottom.";
+    }
+    if (resetBtn) {
+      resetBtn.hidden = stats.total === 0;
+      if (!resetBtn.hasAttribute("data-cc-bound")) {
+        resetBtn.setAttribute("data-cc-bound", "");
+        var armed = false;
+        resetBtn.addEventListener("click", function () {
+          if (!armed) {
+            armed = true;
+            resetBtn.textContent = "Click again to confirm reset";
+            window.setTimeout(function () {
+              armed = false;
+              resetBtn.textContent = "Reset progress";
+            }, 4000);
+            return;
+          }
+          armed = false;
+          resetBtn.textContent = "Reset progress";
+          writeProgress([]);
+          var fresh = countByTrack([]);
+          renderProgressCards(fresh);
+          renderProgressDashboard(fresh);
+        });
+      }
+    }
+  }
+
+  function setupProgress() {
+    var list = readProgress();
+    var stats = countByTrack(list);
+    renderProgressCards(stats);
+    renderProgressDashboard(stats);
+
+    var box = document.querySelector("[data-cc-lesson]");
+    if (!box) return;
+
+    var path = normalizeLessonPath(box.getAttribute("data-cc-lesson"));
+    var btn = box.querySelector("[data-cc-lesson-toggle]");
+    var title = box.querySelector("[data-cc-lesson-title]");
+    var sub = box.querySelector("[data-cc-lesson-sub]");
+    var pill = document.querySelector("[data-cc-done-pill]");
+    if (!path || !btn) return;
+
+    function sync(currentList) {
+      var done = currentList.some(function (item) {
+        return normalizeLessonPath(item) === path;
+      });
+      box.classList.toggle("is-done", done);
+      btn.setAttribute("aria-pressed", done ? "true" : "false");
+      btn.textContent = done ? "✓ Completed" : "Mark as completed";
+      if (title) title.textContent = done ? "Guide completed" : "Finished this guide?";
+      if (sub) sub.textContent = done ? "Saved locally in this browser. Click to undo." : "Track your progress locally in this browser — no account required.";
+      if (pill) pill.hidden = !done;
+    }
+
+    sync(list);
+    box.hidden = false;
+
+    if (!btn.hasAttribute("data-cc-bound")) {
+      btn.setAttribute("data-cc-bound", "");
+      btn.addEventListener("click", function () {
+        var next = toggleCompletedPath(readProgress(), path);
+        writeProgress(next);
+        sync(next);
+      });
+    }
+  }
+
+  /* ---------------------------------------------------------------------------
      Wiring
      ------------------------------------------------------------------------- */
 
@@ -729,6 +941,7 @@
     setupDiagrams();
     setupQuizzes();
     setupTools();
+    setupProgress();
   }
 
   if (typeof document$ !== "undefined") {

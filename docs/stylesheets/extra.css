@@ -64,6 +64,177 @@ html {
   color: var(--md-accent-fg-color);
 }
 
+.md-typeset .cc-level,
+.md-typeset .cc-done-pill {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.08rem 0.48rem;
+  border-radius: 999px;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  vertical-align: middle;
+}
+
+.md-typeset .cc-level-beginner {
+  background: color-mix(in srgb, #00c853 14%, transparent);
+  color: #008a38;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .cc-level-beginner {
+  color: #69f0ae;
+}
+
+.md-typeset .cc-level-intermediate {
+  background: color-mix(in srgb, var(--md-accent-fg-color) 14%, transparent);
+  color: var(--md-accent-fg-color);
+}
+
+.md-typeset .cc-level-advanced {
+  background: color-mix(in srgb, #ff6d00 14%, transparent);
+  color: #c65100;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .cc-level-advanced {
+  color: #ffab40;
+}
+
+.md-typeset .cc-done-pill {
+  background: color-mix(in srgb, #00c853 16%, transparent);
+  color: #008a38;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .cc-done-pill {
+  color: #69f0ae;
+}
+
+/* Lesson completion bar at the bottom of guides */
+.md-typeset .cc-lesson-complete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin: 2rem 0 1.2rem;
+  padding: 0.9rem 1.05rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 12px;
+  background: var(--md-code-bg-color);
+}
+
+.md-typeset .cc-lesson-complete.is-done {
+  border-color: color-mix(in srgb, #00c853 45%, transparent);
+  background: color-mix(in srgb, #00c853 7%, var(--md-code-bg-color));
+}
+
+.md-typeset .cc-lesson-complete-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.md-typeset .cc-lesson-complete-text strong {
+  color: var(--md-default-fg-color);
+  font-size: 0.78rem;
+}
+
+.md-typeset .cc-lesson-complete-text span {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.66rem;
+}
+
+.md-typeset .cc-lesson-btn {
+  padding: 0.42rem 0.9rem;
+  border: 1px solid var(--md-accent-fg-color);
+  border-radius: 999px;
+  background: var(--md-accent-fg-color);
+  color: var(--md-accent-bg-color);
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+.md-typeset .cc-lesson-btn:hover {
+  transform: translateY(-1px);
+}
+
+.md-typeset .cc-lesson-btn[aria-pressed="true"] {
+  border-color: #00c853;
+  background: #00a844;
+  color: #fff;
+}
+
+/* Track progress bar inside homepage cards and dashboard */
+.md-typeset .cc-card-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
+}
+
+.md-typeset .cc-card-progress-bar {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--md-default-fg-color--lightest);
+}
+
+.md-typeset .cc-card-progress-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--md-accent-fg-color), #00c853);
+  transition: width 300ms ease;
+}
+
+.md-typeset .cc-card-progress-label {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.58rem;
+  font-weight: 600;
+}
+
+.md-typeset .cc-progress-dashboard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin: 0 0 1.6rem;
+  padding: 0.85rem 1.05rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 12px;
+  background: var(--md-code-bg-color);
+}
+
+.md-typeset .cc-progress-dashboard strong {
+  color: var(--md-default-fg-color);
+  font-size: 0.78rem;
+}
+
+.md-typeset .cc-progress-dashboard span {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.68rem;
+}
+
+.md-typeset .cc-progress-reset {
+  padding: 0.28rem 0.7rem;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 999px;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color--light);
+  font: inherit;
+  font-size: 0.62rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.md-typeset .cc-progress-reset:hover {
+  border-color: #ff5252;
+  color: #ff5252;
+}
+
 /* --------------------------------------------------------------------------
    Article widgets: quizzes, real-incident callouts, and interactive tools.
    Quizzes and incidents are admonition types written in Markdown

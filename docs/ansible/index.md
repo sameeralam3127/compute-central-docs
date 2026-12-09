@@ -69,9 +69,8 @@ Work through your own numbers instead of reading rules:
 
 ## Every Section
 
-- [Getting Started](getting-started/index.md) — history and origins, installation, SSH, your first connection and playbook
-- [Core Concepts](core-concepts/index.md) — inventory, modules, variables, conditionals, loops, handlers, idempotency
-- [YAML & Execution Model](yaml-and-execution-model/index.md) — what actually happens between YAML and remote execution
+- [Getting Started](getting-started/index.md) — history and origins, installation, SSH, your first connection and playbook, YAML essentials, and how YAML becomes Python execution
+- [Core Concepts](core-concepts/index.md) — inventory, modules, conditionals, loops, handlers, idempotency
 - [Variables & Data](variables-and-data/index.md) — every variable source, and the full precedence order
 - [Jinja2 & Templates](jinja2-and-templates/index.md) — expressions, filters, and real config generation
 - [Modules](modules/index.md) — command vs. shell, decision trees, module-by-category reference
@@ -85,7 +84,7 @@ Work through your own numbers instead of reading rules:
 - [Case Studies](case-studies/index.md) — full worked deployments, including the failure paths
 - [Troubleshooting](troubleshooting/index.md) — a real debugging methodology, not just a symptom list
 - [Interview Preparation](interview-prep/index.md) — by subject and by level, tied back to the concepts
-- [Quick Reference](quick-reference/index.md) — cheat sheets, no prose
+- [Quick Reference](quick-reference/index.md) — unified cheat sheet (CLI, YAML, precedence, `ansible.cfg`, modules)
 
 ## Further Reading
 
