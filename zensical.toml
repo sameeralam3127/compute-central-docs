@@ -35,9 +35,8 @@ nav = [
   ] },
   { "Ansible" = [
     "ansible/index.md",
-    { "Getting Started" = ["ansible/getting-started/index.md", "ansible/getting-started/00-history-and-why-ansible.md", "ansible/getting-started/01-what-is-ansible.md", "ansible/getting-started/02-architecture-and-execution.md", "ansible/getting-started/03-control-node-vs-managed-nodes.md", "ansible/getting-started/04-installing-ansible.md", "ansible/getting-started/05-ssh-and-connectivity.md", "ansible/getting-started/06-your-first-playbook.md"] },
-    { "Core Concepts" = ["ansible/core-concepts/index.md", "ansible/core-concepts/01-inventory.md", "ansible/core-concepts/02-ad-hoc-commands.md", "ansible/core-concepts/03-playbooks-plays-tasks.md", "ansible/core-concepts/04-modules.md", "ansible/core-concepts/05-variables-overview.md", "ansible/core-concepts/06-conditionals.md", "ansible/core-concepts/07-loops.md", "ansible/core-concepts/08-handlers.md", "ansible/core-concepts/09-tags.md", "ansible/core-concepts/10-check-mode-and-diff-mode.md", "ansible/core-concepts/11-idempotency.md"] },
-    { "YAML & Execution Model" = ["ansible/yaml-and-execution-model/index.md", "ansible/yaml-and-execution-model/01-yaml-essentials.md", "ansible/yaml-and-execution-model/02-yaml-to-python-mental-model.md"] },
+    { "Getting Started" = ["ansible/getting-started/index.md", "ansible/getting-started/00-history-and-why-ansible.md", "ansible/getting-started/01-what-is-ansible.md", "ansible/getting-started/02-architecture-and-execution.md", "ansible/getting-started/03-control-node-vs-managed-nodes.md", "ansible/getting-started/04-installing-ansible.md", "ansible/getting-started/05-ssh-and-connectivity.md", "ansible/getting-started/06-your-first-playbook.md", "ansible/getting-started/07-yaml-essentials.md", "ansible/getting-started/08-yaml-to-python-mental-model.md"] },
+    { "Core Concepts" = ["ansible/core-concepts/index.md", "ansible/core-concepts/01-inventory.md", "ansible/core-concepts/02-ad-hoc-commands.md", "ansible/core-concepts/03-playbooks-plays-tasks.md", "ansible/core-concepts/04-modules.md", "ansible/core-concepts/06-conditionals.md", "ansible/core-concepts/07-loops.md", "ansible/core-concepts/08-handlers.md", "ansible/core-concepts/09-tags.md", "ansible/core-concepts/10-check-mode-and-diff-mode.md", "ansible/core-concepts/11-idempotency.md"] },
     { "Variables & Data" = ["ansible/variables-and-data/index.md", "ansible/variables-and-data/01-variable-types-and-sources.md", "ansible/variables-and-data/02-variable-precedence.md", "ansible/variables-and-data/03-facts.md", "ansible/variables-and-data/04-registered-variables.md", "ansible/variables-and-data/05-magic-variables-and-hostvars.md", "ansible/variables-and-data/06-set-fact-and-combine.md"] },
     { "Jinja2 & Templates" = ["ansible/jinja2-and-templates/index.md", "ansible/jinja2-and-templates/01-jinja2-basics.md", "ansible/jinja2-and-templates/02-filters-and-tests.md", "ansible/jinja2-and-templates/03-templates-for-config-generation.md", "ansible/jinja2-and-templates/04-advanced-jinja2.md"] },
     { "Modules" = ["ansible/modules/index.md", "ansible/modules/01-command-vs-shell-vs-raw-vs-script.md", "ansible/modules/02-module-decision-trees.md", "ansible/modules/03-file-package-service-user-modules.md", "ansible/modules/04-uri-and-api-automation.md", "ansible/modules/05-collections-catalog.md"] },
@@ -51,7 +50,7 @@ nav = [
     { "Case Studies" = ["ansible/case-studies/index.md", "ansible/case-studies/01-rolling-nginx-deployment.md", "ansible/case-studies/02-multi-environment-inventory.md", "ansible/case-studies/03-linux-server-hardening.md", "ansible/case-studies/04-user-and-ssh-access.md", "ansible/case-studies/05-vault-secrets-case-study.md", "ansible/case-studies/06-dynamic-inventory-case-study.md", "ansible/case-studies/07-api-automation-with-uri.md", "ansible/case-studies/08-automation-outages-and-guardrails.md"] },
     { "Troubleshooting" = ["ansible/troubleshooting/index.md", "ansible/troubleshooting/01-ssh-and-connection-problems.md", "ansible/troubleshooting/02-become-and-permission-problems.md", "ansible/troubleshooting/03-yaml-and-variable-errors.md", "ansible/troubleshooting/04-module-and-execution-errors.md"] },
     { "Interview Preparation" = ["ansible/interview-prep/index.md", "ansible/interview-prep/01-core-concepts-questions.md", "ansible/interview-prep/02-architecture-and-performance-questions.md", "ansible/interview-prep/03-scenario-based-questions.md", "ansible/interview-prep/04-roles-collections-and-modules-questions.md", "ansible/interview-prep/05-senior-and-architect-questions.md"] },
-    { "Quick Reference" = ["ansible/quick-reference/index.md", "ansible/quick-reference/01-cli-cheat-sheet.md", "ansible/quick-reference/02-yaml-cheat-sheet.md", "ansible/quick-reference/03-variable-precedence-cheat-sheet.md", "ansible/quick-reference/04-ansible-cfg-cheat-sheet.md", "ansible/quick-reference/05-module-cheat-sheet.md"] },
+    { "Quick Reference" = "ansible/quick-reference/index.md" },
   ] },
   { "Docker" = [
     "docker/index.md",
@@ -111,7 +110,7 @@ nav = [
     { "Case Studies" = ["kubernetes/case-studies/index.md", "kubernetes/case-studies/01-rolling-deployment-with-zero-downtime.md", "kubernetes/case-studies/02-blue-green-and-canary-releases.md", "kubernetes/case-studies/03-multi-tenant-namespace-setup.md", "kubernetes/case-studies/04-autoscaling-under-load.md", "kubernetes/case-studies/05-secrets-rotation.md", "kubernetes/case-studies/06-debugging-a-crashloopbackoff-incident.md", "kubernetes/case-studies/07-real-world-outages-and-lessons.md"] },
     { "Troubleshooting" = ["kubernetes/troubleshooting/index.md", "kubernetes/troubleshooting/01-pod-scheduling-and-startup-problems.md", "kubernetes/troubleshooting/pod-pending.md", "kubernetes/troubleshooting/imagepullbackoff.md", "kubernetes/troubleshooting/crashloopbackoff.md", "kubernetes/troubleshooting/oomkilled.md", "kubernetes/troubleshooting/init-container-failures.md", "kubernetes/troubleshooting/02-networking-and-service-problems.md", "kubernetes/troubleshooting/03-storage-problems.md", "kubernetes/troubleshooting/04-cluster-and-node-problems.md"] },
     { "Interview Preparation" = ["kubernetes/interview-prep/index.md", "kubernetes/interview-prep/01-core-concepts-questions.md", "kubernetes/interview-prep/02-architecture-and-networking-questions.md", "kubernetes/interview-prep/03-scenario-based-questions.md", "kubernetes/interview-prep/04-security-and-rbac-questions.md", "kubernetes/interview-prep/05-senior-and-architect-questions.md"] },
-    { "Quick Reference" = ["kubernetes/quick-reference/index.md", "kubernetes/quick-reference/01-kubectl-cheat-sheet.md", "kubernetes/quick-reference/02-yaml-cheat-sheet.md", "kubernetes/quick-reference/03-rbac-cheat-sheet.md", "kubernetes/quick-reference/04-troubleshooting-cheat-sheet.md", "kubernetes/quick-reference/05-resource-units-and-ports-cheat-sheet.md"] },
+    { "Quick Reference" = "kubernetes/quick-reference/index.md" },
   ] },
   { "Monitoring" = [
     "monitoring-tools/index.md",
@@ -161,6 +160,8 @@ nav = [
     "security/05-identity-and-zero-trust.md",
     "security/06-hardening-and-compliance.md",
   ] },
+  { "Tools & Labs" = "tools/index.md" },
+  { "Assessments" = "assessments/index.md" },
   { "About" = "about/index.md" },
   { "Privacy" = "privacy.md" },
 ]
@@ -317,6 +318,8 @@ markdown_description = "Practical, lab-tested guides to Linux, networking, Docke
 "Cloud" = ["cloud/*"]
 "SRE" = ["sre/*"]
 "Security" = ["security/*"]
+"Tools & Labs" = ["tools/*"]
+"Assessments" = ["assessments/*"]
 
 # Old URLs that search engines and other sites may still link to. Each old page
 # becomes a small HTML page that sends readers (and search engines) to the new
@@ -369,17 +372,17 @@ markdown_description = "Practical, lab-tested guides to Linux, networking, Docke
 "ansible/interview-questions.md" = "ansible/interview-prep/index.md"
 "ansible/inventory.md" = "ansible/core-concepts/01-inventory.md"
 "ansible/playbooks.md" = "ansible/core-concepts/03-playbooks-plays-tasks.md"
-"ansible/variables.md" = "ansible/core-concepts/05-variables-overview.md"
+"ansible/variables.md" = "ansible/variables-and-data/01-variable-types-and-sources.md"
 # Ansible "volume" series, replaced by the task-oriented course.
 "ansible/volume-1-fundamentals-and-history/index.md" = "ansible/getting-started/index.md"
 "ansible/volume-1-fundamentals-and-history/01-infrastructure-before-ansible.md" = "ansible/getting-started/00-history-and-why-ansible.md"
 "ansible/volume-1-fundamentals-and-history/02-michael-dehaan-and-the-birth-of-ansible.md" = "ansible/getting-started/00-history-and-why-ansible.md"
 "ansible/volume-1-fundamentals-and-history/03-what-exactly-is-ansible.md" = "ansible/getting-started/01-what-is-ansible.md"
-"ansible/volume-1-fundamentals-and-history/04-why-yaml.md" = "ansible/yaml-and-execution-model/01-yaml-essentials.md"
+"ansible/volume-1-fundamentals-and-history/04-why-yaml.md" = "ansible/getting-started/07-yaml-essentials.md"
 "ansible/volume-1-fundamentals-and-history/05-declarative-vs-imperative.md" = "ansible/core-concepts/11-idempotency.md"
 "ansible/volume-1-fundamentals-and-history/06-installing-ansible.md" = "ansible/getting-started/04-installing-ansible.md"
 "ansible/volume-2-playbooks-roles-and-collections/index.md" = "ansible/core-concepts/index.md"
-"ansible/volume-2-playbooks-roles-and-collections/01-cli-deep-dive.md" = "ansible/quick-reference/01-cli-cheat-sheet.md"
+"ansible/volume-2-playbooks-roles-and-collections/01-cli-deep-dive.md" = "ansible/quick-reference/index.md"
 "ansible/volume-2-playbooks-roles-and-collections/02-inventory.md" = "ansible/core-concepts/01-inventory.md"
 "ansible/volume-2-playbooks-roles-and-collections/03-variables-and-precedence.md" = "ansible/variables-and-data/02-variable-precedence.md"
 "ansible/volume-2-playbooks-roles-and-collections/04-ansible-cfg.md" = "ansible/production-engineering/02-ansible-cfg.md"
@@ -441,3 +444,18 @@ markdown_description = "Practical, lab-tested guides to Linux, networking, Docke
 "system-design/multi-environment.md" = "terraform/environments-and-workspaces.md"
 "system-design/observability.md" = "monitoring-tools/observability-fundamentals.md"
 "system-design/security-access.md" = "security/02-secrets-management-with-vault.md"
+# Consolidated Ansible & Kubernetes quick-reference and stub pages.
+"ansible/core-concepts/05-variables-overview.md" = "ansible/variables-and-data/01-variable-types-and-sources.md"
+"ansible/yaml-and-execution-model/index.md" = "ansible/getting-started/02-architecture-and-execution.md"
+"ansible/yaml-and-execution-model/01-yaml-essentials.md" = "ansible/getting-started/07-yaml-essentials.md"
+"ansible/yaml-and-execution-model/02-yaml-to-python-mental-model.md" = "ansible/getting-started/08-yaml-to-python-mental-model.md"
+"ansible/quick-reference/01-cli-cheat-sheet.md" = "ansible/quick-reference/index.md"
+"ansible/quick-reference/02-yaml-cheat-sheet.md" = "ansible/quick-reference/index.md"
+"ansible/quick-reference/03-variable-precedence-cheat-sheet.md" = "ansible/quick-reference/index.md"
+"ansible/quick-reference/04-ansible-cfg-cheat-sheet.md" = "ansible/quick-reference/index.md"
+"ansible/quick-reference/05-module-cheat-sheet.md" = "ansible/quick-reference/index.md"
+"kubernetes/quick-reference/01-kubectl-cheat-sheet.md" = "kubernetes/quick-reference/index.md"
+"kubernetes/quick-reference/02-yaml-cheat-sheet.md" = "kubernetes/quick-reference/index.md"
+"kubernetes/quick-reference/03-rbac-cheat-sheet.md" = "kubernetes/quick-reference/index.md"
+"kubernetes/quick-reference/04-troubleshooting-cheat-sheet.md" = "kubernetes/quick-reference/index.md"
+"kubernetes/quick-reference/05-resource-units-and-ports-cheat-sheet.md" = "kubernetes/quick-reference/index.md"

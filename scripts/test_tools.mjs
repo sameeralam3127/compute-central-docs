@@ -6,6 +6,7 @@ import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
 const { logic: t } = require("../docs/javascripts/tools.js");
+const { progress: p } = require("../docs/javascripts/extra.js");
 
 const argv = (cmd, o = {}) => t.shRun(cmd, o).commands.map((c) => c.argv);
 
@@ -181,4 +182,15 @@ test("cron: day-of-month and day-of-week are ORed unless one starts with *", () 
   assert.match(t.parseCron("0 0 * * * *").error, /6 fields/);
   assert.equal(t.parseCron("0 9 1 * 1  /usr/local/bin/report.sh --all").command, "/usr/local/bin/report.sh --all");
   assert.ok(t.cronAdvice(t.parseCron("*/45 * * * *")).some((n) => n.includes("restarts every hour")));
+});
+
+test("progress: normalizes paths, toggles completion, and counts per track", () => {
+  assert.equal(p.normalizeLessonPath("/foundations/linux/01-perms/index.html"), "foundations/linux/01-perms/");
+  assert.equal(p.trackFromPath("kubernetes/security/02-rbac/"), "kubernetes");
+  let list = p.toggleCompletedPath([], "/docker/01-before-containers/");
+  list = p.toggleCompletedPath(list, "kubernetes/security/02-rbac/index.html");
+  list = p.toggleCompletedPath(list, "kubernetes/core-concepts/01-pods");
+  assert.deepEqual(p.countByTrack(list), { total: 3, tracks: { docker: 1, kubernetes: 2 } });
+  list = p.toggleCompletedPath(list, "docker/01-before-containers/");
+  assert.deepEqual(p.countByTrack(list), { total: 2, tracks: { kubernetes: 2 } });
 });

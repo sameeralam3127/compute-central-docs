@@ -22,6 +22,8 @@ If you already know Ansible and want a specific answer, use [Quick Reference](..
 4. [Installing Ansible](04-installing-ansible.md) — pipx, package managers, virtualenv, per OS
 5. [SSH and Connectivity](05-ssh-and-connectivity.md) — the single biggest source of first-week failures, covered end to end
 6. [Your First Playbook](06-your-first-playbook.md) — `ping` → an ad-hoc command → a real playbook, with real output
+7. [YAML Essentials](07-yaml-essentials.md) — indentation, block scalars, anchors, and the mistakes everyone makes once
+8. [YAML → Python Mental Model](08-yaml-to-python-mental-model.md) — how parsed YAML becomes remote Python execution
 
 !!! tip "If you're impatient"
     You can skip straight to [Your First Playbook](06-your-first-playbook.md) and come back for the "why" later — it's self-contained as long as you already have SSH access to a Linux machine.

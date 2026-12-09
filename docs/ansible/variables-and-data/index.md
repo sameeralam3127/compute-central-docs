@@ -22,7 +22,7 @@ tags:
 
 ## Related
 
-- [Variable Precedence Cheat Sheet](../quick-reference/03-variable-precedence-cheat-sheet.md) — the pyramid, no prose
+- [Variable Precedence Cheat Sheet](../quick-reference/index.md#variable-precedence) — the pyramid, no prose
 - [Jinja2 & Templates](../jinja2-and-templates/index.md) — what you do with a variable once you have it
 
 ## Next

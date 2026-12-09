@@ -77,6 +77,8 @@ ansible/getting-started/03-control-node-vs-managed-nodes/
 ansible/getting-started/04-installing-ansible/
 ansible/getting-started/05-ssh-and-connectivity/
 ansible/getting-started/06-your-first-playbook/
+ansible/getting-started/07-yaml-essentials/
+ansible/getting-started/08-yaml-to-python-mental-model/
 ansible/installation/
 ansible/interview-prep/
 ansible/interview-prep/01-core-concepts-questions/
@@ -187,6 +189,7 @@ ansible/volume-6-production-and-performance/06-real-production-projects/
 ansible/yaml-and-execution-model/
 ansible/yaml-and-execution-model/01-yaml-essentials/
 ansible/yaml-and-execution-model/02-yaml-to-python-mental-model/
+assessments/
 cicd-tools/pipeline-examples/
 cicd/
 cicd/argocd/
@@ -495,3 +498,4 @@ terraform/overview/
 terraform/state-and-backends/
 terraform/testing-and-ci/
 terraform/variables-outputs-and-locals/
+tools/

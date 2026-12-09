@@ -165,7 +165,7 @@ Access nested values with either syntax:
 Prefer bracket syntax when a key could collide with a Python method name (`items`, `keys`, `update`) or contains a dash.
 
 !!! warning "YAML chooses the type, not you"
-    Unquoted `yes`, `no`, `on`, and `off` can become booleans, and `1.10` becomes the float `1.1`. Quote version strings and anything that must stay a string: `app_release: "1.10"`. The full story is in [YAML Essentials](../yaml-and-execution-model/01-yaml-essentials.md).
+    Unquoted `yes`, `no`, `on`, and `off` can become booleans, and `1.10` becomes the float `1.1`. Quote version strings and anything that must stay a string: `app_release: "1.10"`. The full story is in [YAML Essentials](../getting-started/07-yaml-essentials.md).
 
 Values passed with `-e key=value` are always **strings**. `-e replicas=3` gives you `"3"`; use the JSON form (`-e '{"replicas": 3}'`) or `| int` when the type matters.
 

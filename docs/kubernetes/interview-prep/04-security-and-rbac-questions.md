@@ -53,7 +53,7 @@ tags:
 ## Related
 
 - [Kubernetes RBAC explained](../security/02-rbac.md)
-- [RBAC cheat sheet](../quick-reference/03-rbac-cheat-sheet.md)
+- [RBAC cheat sheet](../quick-reference/index.md#rbac-reference)
 
 ## Next
 

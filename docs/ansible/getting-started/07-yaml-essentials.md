@@ -52,7 +52,7 @@ JSON has no comments, no multiline strings, and every level of nesting adds anot
 
 ## A Little History
 
-YAML — "YAML Ain't Markup Language" — was first specified in 2001, purpose-built for human-editable data serialization, distinct from XML/SGML's document-markup lineage. Ansible parses it with PyYAML (or the faster C-based `libyaml` when available — see the note on `ansible --version` output in [Installing Ansible](../getting-started/04-installing-ansible.md)), through a custom loader that adds line/column tracking specifically to produce better error messages than stock PyYAML gives you.
+YAML — "YAML Ain't Markup Language" — was first specified in 2001, purpose-built for human-editable data serialization, distinct from XML/SGML's document-markup lineage. Ansible parses it with PyYAML (or the faster C-based `libyaml` when available — see the note on `ansible --version` output in [Installing Ansible](04-installing-ansible.md)), through a custom loader that adds line/column tracking specifically to produce better error messages than stock PyYAML gives you.
 
 ## Indentation
 
@@ -108,7 +108,7 @@ flowchart LR
     C --> D[Ansible validates against\neach module's argument_spec]
 ```
 
-This is stage one of a longer pipeline — YAML parsing happens **before** Jinja2 templating, not during it. The full picture, including why Ansible doesn't "compile YAML to Python," is the next page: [YAML → Python Mental Model](02-yaml-to-python-mental-model.md).
+This is stage one of a longer pipeline — YAML parsing happens **before** Jinja2 templating, not during it. The full picture, including why Ansible doesn't "compile YAML to Python," is the next page: [YAML → Python Mental Model](08-yaml-to-python-mental-model.md).
 
 ## Common Mistakes
 
@@ -125,4 +125,4 @@ This is stage one of a longer pipeline — YAML parsing happens **before** Jinja
 
 ## Next
 
-Continue to [YAML → Python Mental Model](02-yaml-to-python-mental-model.md).
+Continue to [YAML → Python Mental Model](08-yaml-to-python-mental-model.md).

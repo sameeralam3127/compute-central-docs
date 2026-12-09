@@ -15,7 +15,7 @@ tags:
 
 **Detailed:** Full step-by-step with a sequence diagram: [Architecture and Execution](../getting-started/02-architecture-and-execution.md).
 
-**Common misconception:** That Ansible "compiles YAML into Python and runs it." It doesn't — YAML parses into ordinary Python data structures that the engine acts on; the module that actually executes on the managed node is a separate Python program shipped over the connection. See [YAML → Python Mental Model](../yaml-and-execution-model/02-yaml-to-python-mental-model.md).
+**Common misconception:** That Ansible "compiles YAML into Python and runs it." It doesn't — YAML parses into ordinary Python data structures that the engine acts on; the module that actually executes on the managed node is a separate Python program shipped over the connection. See [YAML → Python Mental Model](../getting-started/08-yaml-to-python-mental-model.md).
 
 **Senior follow-up:** "A task fails with a module-not-found-style error on one specific host but works on every other identical host — what's your first diagnostic step?" — `-vvvv` against just that host; the most common cause is a different (or missing) Python interpreter discovered on that specific target.
 

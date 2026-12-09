@@ -194,7 +194,7 @@ app_version: "1.10"
 file_mode: "0644"
 ```
 
-`yamllint`'s `truthy` and `octal-values` rules catch these before they run. More in [YAML Essentials](../yaml-and-execution-model/01-yaml-essentials.md).
+`yamllint`'s `truthy` and `octal-values` rules catch these before they run. More in [YAML Essentials](../getting-started/07-yaml-essentials.md).
 
 ## Values Passed With -e
 

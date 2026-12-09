@@ -86,4 +86,4 @@ Full category-by-category reference: [Modules](../modules/index.md).
 
 ## Next
 
-Continue to [Variables (Overview)](05-variables-overview.md).
+Continue to [Conditionals](06-conditionals.md), or dive into [Variable Types and Sources](../variables-and-data/01-variable-types-and-sources.md) to see where values come from.

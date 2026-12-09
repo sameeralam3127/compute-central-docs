@@ -10,14 +10,34 @@
   <h1>{{ page.title | d(config.site_name, true)}}</h1>
 {% endif %}
 {#- zensical leaves page.is_homepage undefined; the homepage has an empty url -#}
-{% if page.url in ["", "index.html", "about/"] %}
+{% set u = page.url or "" %}
+{% set non_article_urls = ["", "index.html", "about/", "privacy/", "tools/", "assessments/"] %}
+{% set track_roots = ["foundations/", "ai-guide/", "ansible/", "docker/", "cicd/", "kubernetes/", "monitoring-tools/", "terraform/", "cloud/", "sre/", "security/"] %}
+{% if u in non_article_urls %}
   {{ page.content }}
 {% else %}
+  {% set wc = page.content | striptags | split | list | length %}
+  {% set mins = ((wc + 199) // 200) if wc > 0 else 1 %}
+  {% if page.meta and page.meta.level %}
+    {% set level = page.meta.level %}
+  {% elif "getting-started/" in u or "core-concepts/" in u or "foundations/linux/01-" in u or "foundations/linux/02-" in u or "foundations/shell-scripting/01-" in u or "foundations/git/01-" in u or "foundations/git/02-" in u or "foundations/networking/01-" in u or "foundations/python/01-" in u or "docker/01-" in u or "docker/02-" in u or "docker/03-" in u or "docker/09-" in u or "docker/10-" in u or "docker/11-" in u or "terraform/overview/" in u or "ai-guide/llm-fundamentals/" in u or "ai-guide/terminology/" in u %}
+    {% set level = "Beginner" %}
+  {% elif "production-engineering/" in u or "advanced-execution/" in u or "cluster-administration/" in u or "build-your-own/" in u or "ai-workloads/" in u or "case-studies/" in u or "security/" in u or "real-world-outages" in u or "sre/07-" in u or "agent-labs/08-" in u or "agent-labs/09-" in u or "agent-labs/10-" in u or "aws-web-app/06-" in u or "aws-web-app/07-" in u or "interview-prep/05-" in u %}
+    {% set level = "Advanced" %}
+  {% else %}
+    {% set level = "Intermediate" %}
+  {% endif %}
+  {% set is_lesson = u not in track_roots %}
   {% set byline %}
     <p class="cc-byline">
       By <a href="{{ config.site_url }}about/" rel="author">{{ config.site_author }}</a>
       {%- if page.meta and page.meta.last_updated %}
         <span aria-hidden="true">·</span> Updated <time datetime="{{ page.meta.last_updated }}">{{ page.meta.last_updated_display }}</time>
+      {%- endif %}
+      <span aria-hidden="true">·</span> <span>{{ mins }} min read</span>
+      {%- if is_lesson %}
+        <span class="cc-level cc-level-{{ level | lower }}">{{ level }}</span>
+        <span class="cc-done-pill" data-cc-done-pill hidden>Completed</span>
       {%- endif %}
     </p>
   {% endset %}
@@ -26,6 +46,17 @@
   {% else %}
     {{ byline }}
     {{ page.content }}
+  {% endif %}
+  {% if is_lesson %}
+    <div class="cc-lesson-complete" data-cc-lesson="{{ u }}" hidden>
+      <div class="cc-lesson-complete-text">
+        <strong data-cc-lesson-title>Finished this guide?</strong>
+        <span data-cc-lesson-sub>Track your progress locally in this browser — no account required.</span>
+      </div>
+      <button type="button" class="cc-lesson-btn" data-cc-lesson-toggle aria-pressed="false">
+        Mark as completed
+      </button>
+    </div>
   {% endif %}
 {% endif %}
 {% include "partials/tags.html" %}
