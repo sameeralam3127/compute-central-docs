@@ -1,7 +1,7 @@
 ---
 title: "Ansible Production Engineering Guide"
 icon: lucide/factory
-description: The operational discipline around Ansible in production — project layout, ansible.cfg, secrets, security, performance, CI/CD, linting, and Molecule testing.
+description: "Production Ansible engineering: project layout, ansible.cfg, Vault secrets, security, performance, CI/CD linting, and Molecule testing."
 tags:
   - Ansible
   - Production
@@ -9,7 +9,16 @@ tags:
 
 # Ansible Production Engineering
 
-Writing a correct playbook is the easy 80%. This section is the other 20% — how a project is laid out, configured, secured, tested, and kept fast once real teams and real infrastructure depend on it.
+Writing a working playbook is only the start. Production engineering covers how repositories are structured per environment, how defaults are locked down in `ansible.cfg`, how secrets stay encrypted, and how CI catches regressions before playbooks touch live servers.
+
+## Production Readiness Pillars
+
+| Pillar | What it prevents | Covered in |
+|---|---|---|
+| Repository & `ansible.cfg` | Accidental runs against prod inventory; slow SSH handshakes | [Project Layout](01-project-layout.md), [ansible.cfg](02-ansible-cfg.md) |
+| Secrets & hardening | Plaintext credentials in Git and unsafe privilege escalation | [Secrets and Vault](03-secrets-and-vault.md), [Security](04-security.md) |
+| Speed & linting | Multi-minute runs and broken YAML/FQCN drift in PRs | [Performance](05-performance.md), [CI/CD and Linting](06-cicd-and-linting.md) |
+| Ephemeral testing | Broken roles shipping without idempotency verification | [Molecule Testing](07-molecule-testing.md), [ansible-dev-tools](08-ansible-dev-tools.md) |
 
 ## Read in this order
 
@@ -24,4 +33,4 @@ Writing a correct playbook is the easy 80%. This section is the other 20% — ho
 
 ## Next
 
-Continue to [Case Studies](../case-studies/index.md) to see this discipline applied end to end.
+Continue to [Case Studies](../case-studies/index.md) to see this discipline applied end to end, including [Automation Outages and Guardrails](../case-studies/08-automation-outages-and-guardrails.md).

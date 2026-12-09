@@ -1,7 +1,7 @@
 ---
 title: "Kubernetes Disaster Recovery: RTO, RPO, and Backups"
 icon: lucide/shield-alert
-description: Kubernetes disaster recovery in practice — RTO/RPO targets, Velero and etcd snapshot backup strategy, multi-region failover, and what a real DR runbook needs.
+description: "Kubernetes disaster recovery: RTO/RPO targets, Velero and etcd snapshot backups, multi-region failover, and DR runbooks."
 tags:
   - Kubernetes
   - Production Engineering

@@ -1,7 +1,7 @@
 ---
 title: "Kubernetes Hands-On Practice Scenarios"
 icon: lucide/dumbbell
-description: "Kubernetes practice exercises — a multi-tier app, CI/CD pipeline, Prometheus monitoring, blue-green release, and debugging a Service and a CrashLoopBackOff."
+description: "Hands-on Kubernetes practice scenarios: multi-tier app, CI/CD rollout, Prometheus monitoring, blue-green release, and debugging."
 tags:
   - Kubernetes
   - Labs

@@ -1,7 +1,7 @@
 ---
 title: "Linux Filesystem and Permissions: Ownership, Modes, and ACLs"
 icon: lucide/folder-lock
-description: Learn the Linux directory layout, file ownership, permission modes, setuid, setgid, and sticky bits, umask, ACLs, and how to debug "Permission denied" errors.
+description: "Linux directory layout, ownership, chmod modes, setuid/setgid/sticky bits, umask, ACLs, and an interactive Permission denied walker."
 tags:
   - Linux
   - Permissions

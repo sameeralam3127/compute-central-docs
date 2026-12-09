@@ -1,7 +1,7 @@
 ---
 title: "Ansible block, rescue, always Explained"
 icon: lucide/shield-alert
-description: "Ansible block, rescue, and always work like try/except/finally: rescue runs only if a task in the block fails, always runs either way. With worked examples."
+description: "Ansible block, rescue, and always work like try/except/finally for task error recovery and cleanup, with runnable examples."
 tags:
   - Ansible
   - Playbook Engineering

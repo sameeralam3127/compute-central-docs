@@ -1,7 +1,7 @@
 ---
 title: "AWX vs AAP: Licensing and Adoption Guide"
 icon: lucide/scale
-description: "AWX is free and community-supported; AAP is a paid Red Hat subscription, priced per managed node, that adds support, certified content, and backported fixes."
+description: "AWX vs Red Hat Ansible Automation Platform (AAP): licensing, per-node pricing, support, certified content, and adoption tradeoffs."
 tags:
   - Ansible
   - Enterprise Platform

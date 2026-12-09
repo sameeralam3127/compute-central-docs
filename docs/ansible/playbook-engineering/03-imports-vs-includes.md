@@ -1,7 +1,7 @@
 ---
 title: "Ansible import_tasks vs include_tasks"
 icon: lucide/file-symlink
-description: "import_tasks is static and read when the playbook is parsed; include_tasks is dynamic and read when the task runs. Loops, tags, when, and handlers compared."
+description: "import_tasks (static, parse-time) vs include_tasks (dynamic, runtime) in Ansible: loops, tags, when conditions, and handlers compared."
 tags:
   - Ansible
   - Playbook Engineering

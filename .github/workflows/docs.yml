@@ -36,6 +36,8 @@ jobs:
         run: python scripts/slim_search_index.py
       - name: Check published URLs still resolve
         run: python scripts/check_urls.py
+      - name: Validate technical SEO, schema, robots, sitemap, and llms.txt
+        run: python scripts/check_seo.py
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -82,3 +84,7 @@ jobs:
           path: site
       - uses: actions/deploy-pages@v5
         id: deployment
+      - name: Notify IndexNow when configured
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: python scripts/submit_indexnow.py

@@ -261,8 +261,8 @@ In CI, use OIDC federation to assume a role rather than long-lived access keys; 
 
 LocalStack emulates many AWS APIs on your machine, which is useful for practice without cost:
 
-![LocalStack dashboard](localstack-dashboard.png)
-![LocalStack resources view](localstack-resources.png)
+![LocalStack dashboard](localstack-dashboard.png){: loading="lazy" width="1023" height="558" }
+![LocalStack resources view](localstack-resources.png){: loading="lazy" width="1400" height="680" }
 
 !!! note "LocalStack now requires an auth token"
     Since March 2026, the `localstack/localstack` image is a single image that requires a `LOCALSTACK_AUTH_TOKEN` to start. A free tier is available; create an account, copy your token, and export it before starting LocalStack.

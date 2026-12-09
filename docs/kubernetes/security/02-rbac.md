@@ -1,7 +1,7 @@
 ---
 title: "Kubernetes RBAC Explained: Roles, ClusterRoles, and Bindings"
 icon: lucide/lock
-description: "Kubernetes RBAC explained: Role vs ClusterRole, bindings, verbs, and escalation paths, plus a tool that turns a Forbidden error into a least-privilege Role."
+description: "Kubernetes RBAC: Role vs ClusterRole, bindings, verbs, escalation risks, and a tool turning Forbidden errors into YAML."
 tags:
   - Kubernetes
   - Security

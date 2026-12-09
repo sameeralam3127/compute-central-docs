@@ -1,7 +1,7 @@
 ---
 title: "Shell Scripting for SRE and DevOps Automation"
 icon: lucide/terminal
-description: Learn shell scripting for DevOps and SRE automation with Bash basics, safe script structure, health checks, log scanners, backups, deployments, and debugging.
+description: "Bash scripting for DevOps and SRE: quoting, word splitting, safe script structure, backups, and an interactive argument tracer."
 tags:
   - Shell
   - Bash

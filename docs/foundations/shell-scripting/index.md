@@ -1,7 +1,7 @@
 ---
 title: "Shell Scripting for DevOps: Bash and Text Processing"
 icon: lucide/terminal
-description: Learn Bash scripting for DevOps and SRE work — safe script structure, grep, sed, awk, and jq, testing with ShellCheck and Bats, and production-ready automation.
+description: "Bash scripting for DevOps and SRE: safe script structure, grep/sed/awk/jq text processing, ShellCheck, Bats testing, and guardrails."
 tags:
   - Shell
   - Bash

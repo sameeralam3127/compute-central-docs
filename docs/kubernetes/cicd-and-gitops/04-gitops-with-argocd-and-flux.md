@@ -1,7 +1,7 @@
 ---
 title: "GitOps with ArgoCD and Flux: Pull-Based Kubernetes Delivery"
 icon: lucide/git-pull-request
-description: GitOps principles for Kubernetes, a real ArgoCD Application install, a real Flux Kustomization and HelmRelease install, and when to choose GitOps over CI/CD.
+description: "Kubernetes GitOps with ArgoCD and Flux: reconciliation loops, Application and HelmRelease examples, and CI vs GitOps boundaries."
 tags:
   - Kubernetes
   - CI/CD & GitOps

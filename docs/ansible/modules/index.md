@@ -1,7 +1,7 @@
 ---
 title: "Ansible Modules Reference and Decision Guide"
 icon: lucide/package
-description: Module reference and decision guides — command vs. shell vs. raw vs. script, decision trees for common tool choices, and category-by-category module coverage.
+description: "Ansible module reference and decision guides: command vs shell vs raw vs script, module decision trees, and built-in categories."
 tags:
   - Ansible
   - Modules
@@ -9,7 +9,12 @@ tags:
 
 # Ansible Modules Reference
 
-If [Core Concepts: Modules](../core-concepts/04-modules.md) covered the mental model — check-then-act, FQCNs — this section is the reference: which module to reach for, and the decision trees that make the choice mechanical instead of a guess.
+If [Core Concepts: Modules](../core-concepts/04-modules.md) explained the check-then-act contract and FQCNs, this section is the practical decision guide: choosing idempotent native modules over shell scripts, picking the right file/service/API module, and navigating official collections.
+
+## Quick Module Selection Rules
+
+- **Prefer native modules over `shell`/`command`:** Built-in modules check state first and report accurate `changed` status; `command` and `shell` run blindly unless guarded by `creates:`, `removes:`, or `changed_when:`.
+- **Use `uri` for APIs instead of shelling out to `curl`:** Convert any `curl` command with the interactive converter in [URI and API Automation](04-uri-and-api-automation.md) (also listed in the [Tools & Labs Hub](../../tools/index.md)).
 
 ## Read in this order
 

@@ -9,7 +9,13 @@ tags:
 
 # Build Your Own
 
-Everything before this section is about *using* Ansible. This section is about *extending* it — writing a module when no built-in one fits, and packaging your own modules, roles, and plugins into something distributable.
+Everything before this section covers *using* Ansible. This section covers *extending* it — writing a custom Python module when built-in or community collections fall short, implementing check mode and diff support cleanly, and packaging modules, roles, and plugins into a distributable Ansible Collection.
+
+## Prerequisites & What You'll Build
+
+- **Prerequisites:** Comfort with [Python Automation](../../foundations/python/index.md) and [Collections](../collections/index.md).
+- **Custom module:** A full `AnsibleModule` implementation with `argument_spec`, `supports_check_mode`, idempotent state checks, and structured JSON output.
+- **Collection package:** A complete `galaxy.yml` collection skeleton built, installed locally, and ready to publish.
 
 ## Read in this order
 

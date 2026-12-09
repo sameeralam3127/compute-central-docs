@@ -1,7 +1,7 @@
 ---
 title: "Ansible Forks vs Serial vs Strategy Explained"
 icon: lucide/gauge
-description: "forks is how many hosts run a task at once (default 5); serial is the rollout batch size. Plan batches interactively and see what really stops a bad rollout."
+description: "How Ansible forks, serial batches, strategy, and throttle control parallelism, with an interactive rollout batch planner."
 tags:
   - Ansible
   - Advanced Execution

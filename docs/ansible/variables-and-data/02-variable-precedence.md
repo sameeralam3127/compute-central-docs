@@ -1,7 +1,7 @@
 ---
 title: "Ansible Variable Precedence Order Explained"
 icon: lucide/layers
-description: "All 22 levels of Ansible variable precedence, highest to lowest, with an interactive checker that tells you which value wins and why. Extra vars always win."
+description: "All 22 levels of Ansible variable precedence from extra vars (-e) to role defaults, with an interactive precedence checker."
 tags:
   - Ansible
   - Variables

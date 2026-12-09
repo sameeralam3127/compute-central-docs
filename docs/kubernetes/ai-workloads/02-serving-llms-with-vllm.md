@@ -1,7 +1,7 @@
 ---
 title: "Deploy vLLM on Kubernetes: Probes, Model Cache, Autoscaling"
 icon: lucide/server
-description: "Deploy vLLM on Kubernetes: model cache, shared memory, probes for multi-minute starts, autoscaling on queue depth with KEDA, and when to use KServe or llm-d."
+description: "Deploy vLLM on Kubernetes: model weights cache, /dev/shm sizing, startup probes, KEDA queue autoscaling, KServe, and llm-d."
 tags:
   - Kubernetes
   - AI

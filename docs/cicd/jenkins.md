@@ -1,7 +1,7 @@
 ---
 title: "Jenkins: Installation, First Pipeline, and Pipeline as Code"
 icon: lucide/hammer
-description: Install Jenkins on Ubuntu, configure the first setup, create a practical CI/CD pipeline, understand Jenkins concepts, and troubleshoot common pipeline issues.
+description: "Install Jenkins on Ubuntu, complete initial security setup, build a practical CI/CD pipeline, and debug common build failures."
 tags:
   - CI/CD
   - Jenkins

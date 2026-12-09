@@ -133,11 +133,14 @@
     {% set page_image = config.site_url ~ "assets/compute-central-hero.jpg" %}
   {% endif %}
 
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta property="og:type" content="{{ 'website' if is_home else ('profile' if is_about else 'article') }}">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="{{ page_title | e }}">
   <meta property="og:description" content="{{ page_description | e }}">
   <meta property="og:url" content="{{ page_url }}">
   <meta property="og:image" content="{{ page_image }}">
+  <meta property="og:image:alt" content="{{ page_title | e }}">
   <meta property="og:site_name" content="{{ config.site_name }}">
   {% if updated and not is_home %}
   <meta property="article:modified_time" content="{{ updated }}">
@@ -147,8 +150,11 @@
   <meta name="twitter:title" content="{{ page_title | e }}">
   <meta name="twitter:description" content="{{ page_description | e }}">
   <meta name="twitter:image" content="{{ page_image }}">
+  <meta name="twitter:image:alt" content="{{ page_title | e }}">
 
-  {#- The author entity is defined once and referenced by @id everywhere else. -#}
+  {#- Canonical Person and Organization entities referenced by @id across all pages. -#}
+  {% set org_id = config.site_url ~ "#organization" %}
+  {% set website_id = config.site_url ~ "#website" %}
   {% set person %}
     {
       "@type": "Person",
@@ -163,6 +169,28 @@
       ]
     }
   {% endset %}
+  {% set organization %}
+    {
+      "@type": "EducationalOrganization",
+      "@id": {{ org_id | tojson }},
+      "name": {{ config.site_name | tojson }},
+      "url": {{ config.site_url | tojson }},
+      "logo": {
+        "@type": "ImageObject",
+        "url": {{ (config.site_url ~ "assets/logo.png") | tojson }},
+        "width": 512,
+        "height": 512
+      },
+      "founder": { "@id": {{ person_id | tojson }} },
+      "sameAs": [
+        "https://github.com/sameeralam3127/compute-central-docs"
+      ]
+    }
+  {% endset %}
+
+  {% set track_roots = ["foundations/", "ai-guide/", "ansible/", "docker/", "cicd/", "kubernetes/", "monitoring-tools/", "terraform/", "cloud/", "sre/", "security/"] %}
+  {% set is_track_root = u in track_roots %}
+  {% set is_utility = u in ["", "index.html", "about/", "privacy/", "tools/", "assessments/"] %}
 
   {% if is_home %}
     <script type="application/ld+json">
@@ -171,13 +199,14 @@
       "@graph": [
         {
           "@type": "WebSite",
-          "@id": {{ (config.site_url ~ "#website") | tojson }},
+          "@id": {{ website_id | tojson }},
           "url": {{ config.site_url | tojson }},
           "name": {{ config.site_name | tojson }},
           "description": {{ config.site_description | tojson }},
           "inLanguage": "en",
-          "publisher": { "@id": {{ person_id | tojson }} }
+          "publisher": { "@id": {{ org_id | tojson }} }
         },
+        {{ organization }},
         {{ person }}
       ]
     }
@@ -194,6 +223,34 @@
     }
     </script>
   {% else %}
+    {% set raw_content = page.content if page.content else "" %}
+    {% set wc = raw_content | striptags | split | list | length %}
+    {% set mins = ((wc + 199) // 200) if wc > 0 else 1 %}
+    {% if page.meta and page.meta.level %}
+      {% set level = page.meta.level %}
+    {% elif "getting-started/" in u or "core-concepts/" in u or "foundations/linux/01-" in u or "foundations/linux/02-" in u or "foundations/shell-scripting/01-" in u or "foundations/git/01-" in u or "foundations/git/02-" in u or "foundations/networking/01-" in u or "foundations/python/01-" in u or "docker/01-" in u or "docker/02-" in u or "docker/03-" in u or "docker/09-" in u or "docker/10-" in u or "docker/11-" in u or "terraform/overview/" in u or "ai-guide/llm-fundamentals/" in u or "ai-guide/terminology/" in u %}
+      {% set level = "Beginner" %}
+    {% elif "production-engineering/" in u or "advanced-execution/" in u or "cluster-administration/" in u or "build-your-own/" in u or "ai-workloads/" in u or "case-studies/" in u or "security/" in u or "real-world-outages" in u or "sre/07-" in u or "agent-labs/08-" in u or "agent-labs/09-" in u or "agent-labs/10-" in u or "aws-web-app/06-" in u or "aws-web-app/07-" in u or "interview-prep/05-" in u %}
+      {% set level = "Advanced" %}
+    {% else %}
+      {% set level = "Intermediate" %}
+    {% endif %}
+
+    {% if is_track_root %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "name": {{ page_title | tojson }},
+      "description": {{ page_description | tojson }},
+      "url": {{ page_url | tojson }},
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "provider": {{ organization }}
+    }
+    </script>
+    {% endif %}
+
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -204,15 +261,21 @@
       "mainEntityOfPage": {{ page_url | tojson }},
       "image": {{ page_image | tojson }},
       "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "isPartOf": { "@id": {{ website_id | tojson }} },
+      {% if not is_utility %}
+      "timeRequired": {{ ("PT" ~ mins ~ "M") | tojson }},
+      {% if not is_track_root %}
+      "proficiencyLevel": {{ level | tojson }},
+      {% endif %}
+      {% endif %}
+      {% if page.meta and page.meta.tags %}
+      "keywords": {{ page.meta.tags | join(", ") | tojson }},
+      {% endif %}
       {% if published %}"datePublished": {{ published | tojson }},{% endif %}
       {% if updated %}"dateModified": {{ updated | tojson }},{% endif %}
       "author": {{ person }},
-      "publisher": {
-        "@type": "Organization",
-        "name": {{ config.site_name | tojson }},
-        "url": {{ config.site_url | tojson }},
-        "logo": { "@type": "ImageObject", "url": {{ (config.site_url ~ "assets/logo.png") | tojson }} }
-      }
+      "publisher": {{ organization }}
     }
     </script>
 

@@ -1,7 +1,7 @@
 ---
 title: "Ansible async and poll for Long-Running Tasks"
 icon: lucide/clock
-description: "Ansible async sets how long a task may run in the background; poll: 0 is fire-and-forget, and poll: N checks every N seconds. For reboots and long installs."
+description: "Run long Ansible tasks asynchronously with async and poll: fire-and-forget jobs, polling intervals, and reboot-safe patterns."
 tags:
   - Ansible
   - Playbook Engineering

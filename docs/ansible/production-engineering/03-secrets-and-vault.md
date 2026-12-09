@@ -1,7 +1,7 @@
 ---
 title: "Ansible Vault: Secrets Management Guide"
 icon: lucide/lock
-description: Ansible Vault and secrets management — encrypting files and values, vault IDs for multiple trust domains, and integrating an external secret manager instead.
+description: "Ansible Vault and secrets management: encrypting files and variables, multiple vault IDs, and integrating external secret managers."
 tags:
   - Ansible
   - Production

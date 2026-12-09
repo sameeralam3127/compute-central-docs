@@ -9,7 +9,13 @@ tags:
 
 # Jinja2 & Templates
 
-Every `{{ }}` in a playbook is Jinja2, not YAML. This section covers the templating language itself and its main production use — generating real config files from a single template plus per-environment variables.
+Every `{{ expression }}` and `{% control block %}` in an Ansible playbook or `.j2` template is evaluated by Jinja2 **after** YAML parsing turns the file into Python data structures. Mastering Jinja2 lets you generate environment-specific NGINX, systemd, and app configs from a single template without duplicating files.
+
+## Core Mental Model
+
+- **Expressions (`{{ ... }}`)** insert or transform values with filters (`| default`, `| combine`, `| to_nice_yaml`).
+- **Tests (`is defined`, `is match`)** drive `when:` conditionals and template assertions.
+- **Statements (`{% for %}`, `{% if %}`, `{% macro %}`)** build dynamic config files rendered remotely by `ansible.builtin.template`.
 
 ## Read in this order
 
