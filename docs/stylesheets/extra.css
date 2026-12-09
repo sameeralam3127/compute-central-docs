@@ -1646,3 +1646,14 @@ html {
     transform: none;
   }
 }
+
+/* ---------- Standalone SVG Architecture Diagrams ---------- */
+
+.md-typeset img[src*="/assets/diagrams/"] {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5rem auto;
+  border-radius: 12px;
+}

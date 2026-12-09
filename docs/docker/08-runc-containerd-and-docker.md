@@ -19,22 +19,7 @@ tags:
 
 ## The Stack
 
-```mermaid
-flowchart TB
-    U[User] --> CLI[docker CLI]
-    CLI -->|REST API over /var/run/docker.sock| D[Docker Engine: dockerd]
-    D -->|gRPC| C[containerd]
-    C --> S["containerd-shim-runc-v2<br>(one per container)"]
-    S --> R[runc]
-    R --> K[Linux kernel]
-    K --> N[namespaces + cgroups + mounts + networking]
-    classDef user fill:#fef3c7,stroke:#d97706,color:#78350f
-    classDef runtime fill:#dbeafe,stroke:#2563eb,color:#172554
-    classDef kernel fill:#dcfce7,stroke:#16a34a,color:#14532d
-    class U,CLI user
-    class D,C,S,R runtime
-    class K,N kernel
-```
+![Container Runtime Stack from docker CLI to dockerd, containerd, shim, runc, and Linux Kernel](../assets/diagrams/docker/container-runtime-stack.svg){: loading="lazy" width="880" height="430" }
 
 | Component | Responsibility | Lifetime |
 |---|---|---|

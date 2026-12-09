@@ -23,6 +23,8 @@ Every container filesystem is ephemeral by default: kill the container, lose eve
 
 > A volume is storage with a lifecycle tied to something specific — a pod, a node, or an external system. Ephemeral volumes are tied to the **pod**: when the pod is deleted, the volume (and usually its data) goes with it, no matter which node it lands on next.
 
+![Kubernetes Volume Lifecycle Across Container Restart, Pod Deletion, and Node Reschedule](../../assets/diagrams/kubernetes-storage/volume-lifecycle.svg){: loading="lazy" width="920" height="450" }
+
 | Volume type | Lifecycle | Backed by | Typical use |
 |---|---|---|---|
 | `emptyDir` | Pod | kubelet-managed directory on the node (or tmpfs in RAM) | Scratch space, cache, sharing files between containers in one pod |

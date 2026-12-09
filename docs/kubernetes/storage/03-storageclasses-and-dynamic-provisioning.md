@@ -54,24 +54,7 @@ volumeBindingMode: WaitForFirstConsumer
 
 ### The dynamic provisioning flow, end to end
 
-```mermaid
-sequenceDiagram
-    participant Dev as Developer
-    participant API as API Server
-    participant Ctrl as CSI External Provisioner
-    participant Cloud as Cloud Storage API
-    participant Kubelet as kubelet + CSI Node plugin
-
-    Dev->>API: Apply PVC (storageClassName: fast-ssd)
-    API->>Ctrl: Watches unbound PVCs
-    Ctrl->>Cloud: CreateVolume(size, parameters)
-    Cloud-->>Ctrl: Volume ID
-    Ctrl->>API: Create PV, bind to PVC
-    Dev->>API: Apply Pod referencing the PVC
-    API->>Kubelet: Schedule pod to a node
-    Kubelet->>Cloud: ControllerPublishVolume (attach to node)
-    Kubelet->>Kubelet: NodeStageVolume + NodePublishVolume (mount into pod)
-```
+![Kubernetes CSI Dynamic Volume Provisioning and Node Mount Flow](../../assets/diagrams/kubernetes-storage/csi-provisioning-flow.svg){: loading="lazy" width="920" height="430" }
 
 1. A PVC is created referencing a StorageClass by name (or the cluster's default StorageClass, if `storageClassName` is omitted).
 2. The CSI external-provisioner sidecar (running alongside the CSI controller plugin) notices the unbound PVC and calls the driver's `CreateVolume` gRPC method with the StorageClass's `parameters`.
