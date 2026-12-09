@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 450" role="img" aria-labelledby="title desc">
+  <title id="title">Kubernetes Volume Lifecycle Across Restarts, Deletions, and Rescheduling</title>
+  <desc id="desc">Behavior of Container writable layer, emptyDir, hostPath, and PersistentVolumeClaim across container crash/restart, Pod deletion on same node, and Pod rescheduling to another node.</desc>
+  <defs>
+    <style>
+      text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .grp-label { font-size: 12px; font-weight: 700; fill: #0f172a; }
+      .node-title { font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .node-sub { font-size: 11px; fill: #475569; }
+      .tag { font-size: 10px; font-weight: 700; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Root Action -->
+  <rect x="290" y="14" width="340" height="54" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="460" y="38" text-anchor="middle" class="node-title">Container Writes Data on Worker Node A</text>
+  <text x="460" y="56" text-anchor="middle" class="node-sub">What happens to the data when Kubernetes replaces the container or Pod?</text>
+
+  <!-- Connectors from Root to 3 Columns -->
+  <path d="M 380 68 L 380 86 L 160 86 L 160 110" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="460" y1="68" x2="460" y2="110" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+  <path d="M 540 68 L 540 86 L 760 86 L 760 110" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Column 1: Container Restart -->
+  <rect x="20" y="114" width="280" height="316" rx="14" fill="rgba(148,163,184,0.08)" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="44" y="102" width="232" height="24" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="160" y="118" text-anchor="middle" class="grp-label">1. Container Crash / Restart (Same Pod)</text>
+
+  <rect x="38" y="140" width="244" height="60" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="52" y="163" class="node-title">Container Layer — LOST</text>
+  <text x="52" y="182" class="node-sub">New container starts clean from image</text>
+
+  <rect x="38" y="212" width="244" height="60" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="52" y="235" class="node-title">emptyDir — SURVIVES</text>
+  <text x="52" y="254" class="node-sub">Pod still exists; files remain intact</text>
+
+  <rect x="38" y="284" width="244" height="60" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="52" y="307" class="node-title">hostPath — SURVIVES</text>
+  <text x="52" y="326" class="node-sub">Same directory on Node A remounted</text>
+
+  <rect x="38" y="356" width="244" height="60" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="52" y="379" class="node-title">PVC (Persistent) — SURVIVES</text>
+  <text x="52" y="398" class="node-sub">Same persistent volume stays mounted</text>
+
+  <!-- Column 2: Pod Deleted (Same Node) -->
+  <rect x="320" y="114" width="280" height="316" rx="14" fill="rgba(148,163,184,0.08)" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="348" y="102" width="224" height="24" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="460" y="118" text-anchor="middle" class="grp-label">2. Pod Deleted (Recreated on Node A)</text>
+
+  <rect x="338" y="140" width="244" height="60" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="352" y="163" class="node-title">Container Layer — LOST</text>
+  <text x="352" y="182" class="node-sub">Old Pod &amp; container layers discarded</text>
+
+  <rect x="338" y="212" width="244" height="60" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="352" y="235" class="node-title">emptyDir — LOST</text>
+  <text x="352" y="254" class="node-sub">Removed permanently when Pod exits</text>
+
+  <rect x="338" y="284" width="244" height="60" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="352" y="307" class="node-title">hostPath — SURVIVES (Node A)</text>
+  <text x="352" y="326" class="node-sub">Only if new Pod lands on Node A again</text>
+
+  <rect x="338" y="356" width="244" height="60" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="352" y="379" class="node-title">PVC (Persistent) — SURVIVES</text>
+  <text x="352" y="398" class="node-sub">New Pod mounts the exact same PVC</text>
+
+  <!-- Column 3: Pod Rescheduled (New Node) -->
+  <rect x="620" y="114" width="280" height="316" rx="14" fill="rgba(59,130,246,0.06)" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="640" y="102" width="240" height="24" rx="8" fill="#f8fafc" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="760" y="118" text-anchor="middle" class="grp-label">3. Pod Rescheduled to Worker Node B</text>
+
+  <rect x="638" y="140" width="244" height="60" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="652" y="163" class="node-title">Container Layer — LOST</text>
+  <text x="652" y="182" class="node-sub">Fresh image filesystem on Node B</text>
+
+  <rect x="638" y="212" width="244" height="60" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="652" y="235" class="node-title">emptyDir — LOST</text>
+  <text x="652" y="254" class="node-sub">Brand-new empty directory on Node B</text>
+
+  <rect x="638" y="284" width="244" height="60" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="652" y="307" class="node-title">hostPath — STRANDED ON NODE A</text>
+  <text x="652" y="326" class="node-sub">Node B sees a different local directory</text>
+
+  <rect x="638" y="356" width="244" height="60" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="652" y="379" class="node-title">PVC (Persistent) — REATTACHES</text>
+  <text x="652" y="398" class="node-sub">CSI detaches Node A → mounts Node B</text>
+</svg>

@@ -138,6 +138,37 @@ def check_sitemap(errors: list[str], require_lastmod: bool) -> int:
     return len(urls)
 
 
+def check_diagrams_svgs(errors: list[str]) -> int:
+    """Validate standalone SVG diagrams for XML syntax, accessibility, and zero external dependencies."""
+    diagram_root = Path("docs/assets/diagrams")
+    if not diagram_root.is_dir():
+        return 0
+    svg_files = sorted(diagram_root.rglob("*.svg"))
+    svg_ns = {"svg": "http://www.w3.org/2000/svg"}
+    for svg_path in svg_files:
+        rel = str(svg_path)
+        raw = svg_path.read_text(encoding="utf-8")
+        if re.search(r"https?://(?!www\.w3\.org/(?:2000/svg|1999/xlink)\b)", raw):
+            errors.append(f"{rel}: external HTTP/HTTPS dependency found inside SVG")
+        try:
+            root = ET.fromstring(raw)
+        except ET.ParseError as exc:
+            errors.append(f"{rel}: invalid XML: {exc}")
+            continue
+        if not root.get("viewBox"):
+            errors.append(f"{rel}: missing responsive viewBox attribute")
+        title_el = root.find("svg:title", svg_ns)
+        if title_el is None or not (title_el.text or "").strip():
+            errors.append(f"{rel}: missing non-empty <title>")
+        desc_el = root.find("svg:desc", svg_ns)
+        if desc_el is None or not (desc_el.text or "").strip():
+            errors.append(f"{rel}: missing non-empty <desc>")
+        built_svg = SITE / svg_path.relative_to("docs")
+        if not built_svg.is_file():
+            errors.append(f"{rel}: missing built asset at {built_svg}")
+    return len(svg_files)
+
+
 def main() -> None:
     require_lastmod = "--skip-lastmod" not in sys.argv
     errors: list[str] = []
@@ -145,6 +176,7 @@ def main() -> None:
     check_robots(errors)
     check_llms(errors)
     sitemap_count = check_sitemap(errors, require_lastmod)
+    svg_count = check_diagrams_svgs(errors)
 
     seen_titles: dict[str, str] = {}
     seen_descs: dict[str, str] = {}
@@ -215,7 +247,7 @@ def main() -> None:
 
     print(
         f"seo: {checked_pages} pages, {sitemap_count} sitemap URLs, "
-        f"{jsonld_total} JSON-LD blocks, robots.txt, and llms.txt passed"
+        f"{jsonld_total} JSON-LD blocks, {svg_count} standalone SVGs, robots.txt, and llms.txt passed"
     )
 
 

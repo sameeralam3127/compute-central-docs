@@ -24,36 +24,7 @@ Nearly every confusing Kubernetes symptom — a pod stuck `Pending`, a rollout t
 
 A Kubernetes cluster splits into two kinds of machines. The **control plane** makes cluster-wide decisions (what should run, where); **worker nodes** actually run your containers.
 
-```mermaid
-flowchart TB
-    subgraph CP["Control Plane"]
-        API["kube-apiserver"]
-        ETCD[("etcd")]
-        SCHED["kube-scheduler"]
-        CM["kube-controller-manager"]
-        API <--> ETCD
-        SCHED --> API
-        CM --> API
-    end
-
-    subgraph N1["Worker Node"]
-        KL1["kubelet"]
-        KP1["kube-proxy"]
-        CRI1["Container Runtime (containerd/CRI-O)"]
-        KL1 --> CRI1
-    end
-
-    subgraph N2["Worker Node"]
-        KL2["kubelet"]
-        KP2["kube-proxy"]
-        CRI2["Container Runtime (containerd/CRI-O)"]
-        KL2 --> CRI2
-    end
-
-    U["You / kubectl"] -->|"HTTPS + auth"| API
-    API <--> KL1
-    API <--> KL2
-```
+![Kubernetes Cluster Architecture Showing Control Plane and Worker Nodes](../../assets/diagrams/kubernetes/cluster-architecture.svg){: loading="lazy" width="920" height="450" }
 
 ## Control Plane Components
 

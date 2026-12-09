@@ -20,6 +20,20 @@ Pods are disposable, but data usually isn't. This section builds the storage men
 | PersistentVolumeClaim (PVC) | A request for storage: size, access mode, and class | Until the claim is deleted; the PV's `reclaimPolicy` then decides whether the data is kept | The app team |
 | StorageClass | A template that creates PVs on demand through a CSI driver | Cluster-wide configuration | The platform team |
 
+## How the Pieces Connect (Static vs. Dynamic Provisioning)
+
+![Kubernetes Static vs Dynamic Persistent Volume Provisioning Architecture](../../assets/diagrams/kubernetes-storage/storage-provisioning-architecture.svg){: loading="lazy" width="920" height="520" }
+
+## Real-World Storage Backends
+
+| Environment | Block Storage (`RWO` / `RWOP`) | File Storage (`RWX` / `ROX`) |
+|---|---|---|
+| **AWS EKS** | Amazon EBS (`ebs.csi.aws.com`) | Amazon EFS (`efs.csi.aws.com`) |
+| **Azure AKS** | Azure Disk (`disk.csi.azure.com`) | Azure Files (`file.csi.azure.com`) |
+| **Google GKE** | Persistent Disk (`pd.csi.storage.gke.io`) | Filestore (`filestore.csi.storage.gke.io`) |
+| **On-premises** | Ceph RBD, Local PV | NFS, CephFS |
+| **Bare metal** | Longhorn, OpenEBS | NFS, CephFS |
+
 The everyday pattern for persistent storage is a PVC plus a pod that mounts it. The StorageClass creates the disk behind the claim:
 
 ```yaml

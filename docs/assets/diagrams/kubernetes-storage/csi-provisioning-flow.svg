@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" role="img" aria-labelledby="title desc">
+  <title id="title">Kubernetes CSI Dynamic Provisioning and Attachment Architecture</title>
+  <desc id="desc">Interaction between Developer, API Server, CSI Controller Plugin, kubelet, CSI Node Plugin, and Cloud or SAN Storage API during dynamic volume provisioning and mounting.</desc>
+  <defs>
+    <style>
+      text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .grp-label { font-size: 12px; font-weight: 700; fill: #0f172a; }
+      .node-title { font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .node-sub { font-size: 10.5px; fill: #475569; }
+      .arrow-lbl { font-size: 10px; font-weight: 600; fill: #1e293b; }
+    </style>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3b82f6"/>
+    </marker>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <!-- Zone 1: Control Plane -->
+  <rect x="20" y="28" width="270" height="378" rx="14" fill="rgba(59,130,246,0.06)" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="38" y="16" width="188" height="24" rx="8" fill="#f8fafc" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="132" y="32" text-anchor="middle" class="grp-label">Kubernetes Control Plane</text>
+
+  <rect x="38" y="56" width="234" height="62" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="155" y="81" text-anchor="middle" class="node-title">Developer / GitOps</text>
+  <text x="155" y="99" text-anchor="middle" class="node-sub">Applies PVC + Pod referencing class</text>
+
+  <line x1="155" y1="118" x2="155" y2="162" stroke="#3b82f6" stroke-width="1.8" marker-end="url(#arr-b)"/>
+  <rect x="82" y="128" width="146" height="20" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="155" y="142" text-anchor="middle" class="arrow-lbl">1. kubectl apply PVC</text>
+
+  <rect x="38" y="166" width="234" height="72" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="155" y="191" text-anchor="middle" class="node-title">kube-apiserver</text>
+  <text x="155" y="209" text-anchor="middle" class="node-sub">Stores StorageClass, PVC, PV,</text>
+  <text x="155" y="224" text-anchor="middle" class="node-sub">&amp; VolumeAttachment objects</text>
+
+  <line x1="155" y1="238" x2="155" y2="288" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arr-p)" marker-start="url(#arr-p)"/>
+  <rect x="66" y="252" width="178" height="20" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="155" y="266" text-anchor="middle" class="arrow-lbl">2. Watch unbound PVC / bind PV</text>
+
+  <rect x="38" y="292" width="234" height="90" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="155" y="317" text-anchor="middle" class="node-title">CSI Controller Plugin</text>
+  <text x="155" y="335" text-anchor="middle" class="node-sub">Deployment + sidecars:</text>
+  <text x="155" y="351" text-anchor="middle" class="node-sub">external-provisioner, attacher,</text>
+  <text x="155" y="367" text-anchor="middle" class="node-sub">resizer &amp; snapshotter</text>
+
+  <!-- Zone 2: Worker Node -->
+  <rect x="330" y="28" width="270" height="378" rx="14" fill="rgba(22,163,74,0.06)" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="348" y="16" width="122" height="24" rx="8" fill="#f8fafc" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="409" y="32" text-anchor="middle" class="grp-label">Worker Node</text>
+
+  <rect x="348" y="166" width="234" height="72" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="465" y="191" text-anchor="middle" class="node-title">kubelet</text>
+  <text x="465" y="209" text-anchor="middle" class="node-sub">Receives scheduled Pod &amp; waits</text>
+  <text x="465" y="224" text-anchor="middle" class="node-sub">for VolumeAttachment ready</text>
+
+  <line x1="465" y1="238" x2="465" y2="288" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arr-g)"/>
+  <rect x="380" y="252" width="170" height="20" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="465" y="266" text-anchor="middle" class="arrow-lbl">5. NodeStage + NodePublish</text>
+
+  <rect x="348" y="292" width="234" height="90" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="465" y="317" text-anchor="middle" class="node-title">CSI Node Plugin (DaemonSet)</text>
+  <text x="465" y="335" text-anchor="middle" class="node-sub">Formats device (ext4/xfs),</text>
+  <text x="465" y="351" text-anchor="middle" class="node-sub">mounts global staging dir,</text>
+  <text x="465" y="367" text-anchor="middle" class="node-sub">bind-mounts into Pod</text>
+
+  <rect x="348" y="56" width="234" height="62" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="465" y="81" text-anchor="middle" class="node-title">Running Pod &amp; Container</text>
+  <text x="465" y="99" text-anchor="middle" class="node-sub">Reads/writes mounted volumePath</text>
+
+  <line x1="465" y1="166" x2="465" y2="122" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arr-g)"/>
+  <rect x="405" y="132" width="120" height="20" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="465" y="146" text-anchor="middle" class="arrow-lbl">6. Pod Ready</text>
+
+  <!-- Zone 3: Storage Backend -->
+  <rect x="640" y="28" width="260" height="378" rx="14" fill="rgba(148,163,184,0.08)" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="658" y="16" width="196" height="24" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="756" y="32" text-anchor="middle" class="grp-label">Storage Backend (Cloud / SAN)</text>
+
+  <rect x="658" y="292" width="224" height="90" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="770" y="317" text-anchor="middle" class="node-title">Backend Storage API</text>
+  <text x="770" y="335" text-anchor="middle" class="node-sub">CreateVolume / DeleteVolume</text>
+  <text x="770" y="351" text-anchor="middle" class="node-sub">ControllerPublish (Attach)</text>
+  <text x="770" y="367" text-anchor="middle" class="node-sub">ControllerExpandVolume</text>
+
+  <rect x="658" y="166" width="224" height="72" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="770" y="191" text-anchor="middle" class="node-title">Physical Disk / Share</text>
+  <text x="770" y="209" text-anchor="middle" class="node-sub">AWS EBS / EFS, Azure Disk,</text>
+  <text x="770" y="224" text-anchor="middle" class="node-sub">GCP PD, Ceph, or Longhorn</text>
+
+  <!-- Cross-zone Arrows -->
+  <line x1="272" y1="202" x2="344" y2="202" stroke="#3b82f6" stroke-width="1.8" marker-end="url(#arr-b)"/>
+  <rect x="275" y="176" width="66" height="20" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="308" y="190" text-anchor="middle" class="arrow-lbl">4. Schedule</text>
+
+  <path d="M 272 346 L 654 346" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arr-p)"/>
+  <rect x="572" y="324" width="90" height="20" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="617" y="338" text-anchor="middle" class="arrow-lbl">3. Create &amp; Attach</text>
+
+  <line x1="770" y1="292" x2="770" y2="242" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr-b)"/>
+  <line x1="658" y1="202" x2="586" y2="202" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arr-g)"/>
+  <rect x="582" y="176" width="76" height="20" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="620" y="190" text-anchor="middle" class="arrow-lbl">Block device</text>
+</svg>

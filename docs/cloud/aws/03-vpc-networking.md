@@ -19,26 +19,7 @@ tags:
 
 ## The Standard Three-Tier VPC
 
-```mermaid
-flowchart TB
-  IGW["Internet gateway"]
-  subgraph VPC["VPC 10.20.0.0/16"]
-    subgraph AZa["eu-west-1a"]
-      PUBa["Public 10.20.0.0/22<br/>ALB, NAT gateway"]
-      APPa["Private app 10.20.16.0/20<br/>ECS, EKS, EC2"]
-      DBa["Database 10.20.64.0/22<br/>RDS"]
-    end
-    subgraph AZb["eu-west-1b"]
-      PUBb["Public 10.20.4.0/22"]
-      APPb["Private app 10.20.32.0/20"]
-      DBb["Database 10.20.68.0/22"]
-    end
-  end
-  IGW <--> PUBa
-  IGW <--> PUBb
-  APPa -->|"0.0.0.0/0"| PUBa
-  APPb -->|"0.0.0.0/0"| PUBb
-```
+![Standard Three-Tier AWS VPC Architecture Across Two Availability Zones](../../assets/diagrams/aws/vpc-three-tier-architecture.svg){: loading="lazy" width="920" height="480" }
 
 A third AZ follows the same pattern. Only load balancers and NAT gateways sit in public subnets; everything else is private.
 

@@ -29,25 +29,7 @@ ArgoCD is a **GitOps controller for Kubernetes**. Instead of your pipeline pushi
 
 ## Push vs Pull Deployment
 
-```mermaid
-flowchart TB
-    subgraph PUSH [Push model — classic CI/CD]
-        CI1[Pipeline] -->|kubectl apply<br>needs kubeconfig secret| C1[Cluster]
-    end
-    subgraph PULL [Pull model — GitOps]
-        CI2[Pipeline] -->|commit image tag| G[(Config repo)]
-        A[ArgoCD<br>inside cluster] -->|watches| G
-        A -->|syncs| C2[Cluster]
-    end
-    classDef ci fill:#dbeafe,stroke:#2563eb,color:#172554
-    classDef git fill:#fef3c7,stroke:#d97706,color:#78350f
-    classDef argo fill:#ede9fe,stroke:#7c3aed,color:#3b0764
-    classDef k8s fill:#dcfce7,stroke:#16a34a,color:#14532d
-    class CI1,CI2 ci
-    class G git
-    class A argo
-    class C1,C2 k8s
-```
+![Push CI/CD vs Pull GitOps Deployment Architecture with ArgoCD](../assets/diagrams/cicd/gitops-pipeline-architecture.svg){: loading="lazy" width="920" height="420" }
 
 The pull model removes the most dangerous secret from CI (cluster admin credentials) and decouples "a new image exists" from "the cluster changed."
 

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" role="img" aria-labelledby="title desc">
+  <title id="title">Kubernetes Static vs Dynamic Storage Provisioning</title>
+  <desc id="desc">Comparison of Static Provisioning and Dynamic Provisioning across Pod, PVC, PV, StorageClass, CSI Driver, and Physical Storage Backends.</desc>
+  <defs>
+    <style>
+      text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .grp-label { font-size: 12px; font-weight: 700; fill: #0f172a; }
+      .node-title { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .node-sub { font-size: 11px; fill: #475569; }
+      .arrow-lbl { font-size: 10.5px; font-weight: 600; fill: #1e293b; }
+      .footer-txt { font-size: 12px; font-weight: 600; fill: #0f172a; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3b82f6"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <!-- Static Provisioning Container -->
+  <rect x="20" y="24" width="420" height="412" rx="14" fill="rgba(148,163,184,0.08)" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="38" y="11" width="154" height="24" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="115" y="27" text-anchor="middle" class="grp-label">Static Provisioning</text>
+
+  <!-- Static Step 1 -->
+  <rect x="48" y="54" width="364" height="62" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="230" y="80" text-anchor="middle" class="node-title">1. Physical Storage Created by Admin</text>
+  <text x="230" y="99" text-anchor="middle" class="node-sub">EBS volume, NFS export, or local disk provisioned first</text>
+
+  <line x1="230" y1="116" x2="230" y2="152" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <rect x="172" y="122" width="116" height="20" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="230" y="136" text-anchor="middle" class="arrow-lbl">Pre-provisioned</text>
+
+  <!-- Static Step 2 -->
+  <rect x="48" y="156" width="364" height="62" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="230" y="182" text-anchor="middle" class="node-title">2. PersistentVolume (PV) Manifest</text>
+  <text x="230" y="201" text-anchor="middle" class="node-sub">Admin manually defines capacity, accessModes &amp; handle</text>
+
+  <line x1="230" y1="218" x2="230" y2="254" stroke="#3b82f6" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <rect x="176" y="224" width="108" height="20" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="230" y="238" text-anchor="middle" class="arrow-lbl">Binds 1:1 to PV</text>
+
+  <!-- Static Step 3 -->
+  <rect x="48" y="258" width="364" height="62" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="230" y="284" text-anchor="middle" class="node-title">3. PersistentVolumeClaim (PVC)</text>
+  <text x="230" y="303" text-anchor="middle" class="node-sub">Developer requests matching size &amp; accessMode</text>
+
+  <line x1="230" y1="320" x2="230" y2="356" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <rect x="180" y="326" width="100" height="20" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="230" y="340" text-anchor="middle" class="arrow-lbl">Mounted by</text>
+
+  <!-- Static Step 4 -->
+  <rect x="48" y="360" width="364" height="60" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="230" y="385" text-anchor="middle" class="node-title">4. Pod Uses PVC</text>
+  <text x="230" y="404" text-anchor="middle" class="node-sub">volumeMounts attaches storage to container path</text>
+
+  <!-- Dynamic Provisioning Container -->
+  <rect x="480" y="24" width="420" height="412" rx="14" fill="rgba(59,130,246,0.06)" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="498" y="11" width="290" height="24" rx="8" fill="#f8fafc" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="643" y="27" text-anchor="middle" class="grp-label">Dynamic Provisioning (Standard in EKS / AKS / GKE)</text>
+
+  <!-- Dynamic Step 1 -->
+  <rect x="508" y="54" width="364" height="62" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="690" y="80" text-anchor="middle" class="node-title">1. Developer Applies PVC</text>
+  <text x="690" y="99" text-anchor="middle" class="node-sub">Names storageClassName, size (e.g. 10Gi), &amp; accessMode</text>
+
+  <line x1="690" y1="116" x2="690" y2="152" stroke="#3b82f6" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <rect x="630" y="122" width="120" height="20" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="690" y="136" text-anchor="middle" class="arrow-lbl">References class</text>
+
+  <!-- Dynamic Step 2 -->
+  <rect x="508" y="156" width="364" height="62" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="690" y="182" text-anchor="middle" class="node-title">2. StorageClass + CSI Driver</text>
+  <text x="690" y="201" text-anchor="middle" class="node-sub">Template defines provisioner (e.g. ebs.csi.aws.com) &amp; IOPS</text>
+
+  <line x1="690" y1="218" x2="690" y2="254" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <rect x="618" y="224" width="144" height="20" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="690" y="238" text-anchor="middle" class="arrow-lbl">CreateVolume() gRPC</text>
+
+  <!-- Dynamic Step 3 -->
+  <rect x="508" y="258" width="364" height="62" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="690" y="284" text-anchor="middle" class="node-title">3. Cloud Disk &amp; PV Auto-Created</text>
+  <text x="690" y="303" text-anchor="middle" class="node-sub">Backend allocates storage; CSI creates &amp; binds PV to PVC</text>
+
+  <line x1="690" y1="320" x2="690" y2="356" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <rect x="626" y="326" width="128" height="20" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="690" y="340" text-anchor="middle" class="arrow-lbl">Attach &amp; Mount</text>
+
+  <!-- Dynamic Step 4 -->
+  <rect x="508" y="360" width="364" height="60" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="690" y="385" text-anchor="middle" class="node-title">4. Pod Uses Durable PVC</text>
+  <text x="690" y="404" text-anchor="middle" class="node-sub">Data survives Pod restarts, deletions &amp; rescheduling</text>
+
+  <!-- Bottom Principle Banner -->
+  <rect x="20" y="454" width="880" height="46" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="460" y="482" text-anchor="middle" class="footer-txt">Core Principle: Compute is disposable, data has its own lifecycle — PV &amp; PVC decouple storage from Pods.</text>
+</svg>
