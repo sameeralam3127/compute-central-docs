@@ -1,14 +1,16 @@
 ---
-title: "Ansible Loop Examples: Lists and Dictionaries"
+title: "Ansible Loops Explained: loop, loop_control, dict2items, until"
 icon: lucide/repeat
-description: Ansible loops with loop — iterating a task over a list or dictionary, loop_control, and why loop replaced the legacy with_items family.
+description: "Ansible loop examples: iterate lists and dicts with loop and dict2items, loop_control (loop_var, label), per-item when conditions, register, and until."
 tags:
   - Ansible
   - Core Concepts
   - Loops
 ---
 
-# Loops
+# Ansible Loops
+
+Use `loop` in Ansible to run a single task once per item in a list or dictionary, replacing the legacy `with_items` and `with_dict` keywords. Each iteration binds the current element to `item` (or a custom `loop_var`), evaluates any `when:` condition per item, and stores all results in a `results` list when registered.
 
 ## What You'll Learn
 
@@ -44,7 +46,26 @@ Runs the task three times, once per list item, with `item` bound to the current 
     - { name: appuser, groups: docker }
 ```
 
-## Renaming the Loop Variable
+## Looping Over a Dictionary (`dict2items`)
+
+`loop` expects a list, not a mapping. Convert a dictionary to a list of `{key, value}` objects with `dict2items`:
+
+```yaml
+- name: Create sysctl settings from a dictionary
+  ansible.posix.sysctl:
+    name: "{{ item.key }}"
+    value: "{{ item.value }}"
+    state: present
+  loop: "{{ sysctl_params | dict2items }}"
+  vars:
+    sysctl_params:
+      net.core.somaxconn: "4096"
+      vm.swappiness: "10"
+```
+
+## Renaming the Loop Variable and Tracking the Index
+
+Use `loop_control` to rename `item` (with `loop_var`), expose a 0-based or 1-based index (`index_var`), or enable `extended: true` for `ansible_loop.first`, `ansible_loop.last`, and `ansible_loop.index`:
 
 ```yaml
 - name: Ensure config directories exist
@@ -56,9 +77,11 @@ Runs the task three times, once per list item, with `item` bound to the current 
     - templates
   loop_control:
     loop_var: dir_name
+    index_var: dir_idx
+    extended: true
 ```
 
-`loop_control.loop_var` matters when a loop is inside an `include_tasks` that itself contains another loop — without renaming, the inner loop's `item` would shadow the outer one.
+`loop_control.loop_var` matters when a loop is inside an `include_tasks` that itself contains another loop — without renaming, the inner loop's `item` would shadow the outer one. With `extended: true`, `ansible_loop.index` starts at `1`, `ansible_loop.index0` starts at `0`, and `ansible_loop.length` gives the total item count.
 
 ## Keeping Output Readable: `label`
 
@@ -94,7 +117,37 @@ A different kind of loop: repeat **one** task until a condition holds. This is t
 
 The task fails only if the condition is still false after the last retry. To wait for a port to open, `ansible.builtin.wait_for: port=8080` is simpler.
 
+## Combining `loop` with `when` and `register`
+
+When you put `when:` on a looped task, Ansible evaluates the condition **separately for each item** (not once before the loop starts). When you add `register:`, Ansible collects every iteration's output into `<var>.results`:
+
+```yaml
+- name: Check service status for enabled components
+  ansible.builtin.command: "systemctl is-active {{ item.name }}"
+  loop: "{{ services }}"
+  when: item.enabled
+  register: svc_checks
+  changed_when: false
+  failed_when: false
+
+- name: Print services that are not active
+  ansible.builtin.debug:
+    msg: "{{ item.item.name }} returned rc={{ item.rc }}"
+  loop: "{{ svc_checks.results }}"
+  when: not (item.skipped | default(false)) and item.rc != 0
+```
+
+Skipped iterations still appear in `svc_checks.results` with `skipped: true` and no `rc` key — always guard with `not (item.skipped | default(false))` before reading `item.rc` or `item.stdout`.
+
 ## `loop` vs. Legacy `with_*`
+
+| Legacy keyword | Modern `loop` replacement |
+|---|---|
+| `with_items` | `loop` (note: `with_items` flattened one level of nested lists; `loop` does not unless you add `\| flatten(levels=1)`) |
+| `with_dict` | `loop: "{{ my_dict \| dict2items }}"` |
+| `with_indexed_items` | `loop` + `loop_control: { index_var: idx }` |
+| `with_fileglob` | `loop: "{{ query('ansible.builtin.fileglob', 'files/*.conf') }}"` |
+| `with_together` | `loop: "{{ list_a \| zip(list_b) \| list }}"` |
 
 ```yaml
 # Legacy — still works, avoid in new playbooks

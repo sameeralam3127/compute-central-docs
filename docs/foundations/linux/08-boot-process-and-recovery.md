@@ -1,15 +1,25 @@
 ---
 title: "Linux Boot Process & Recovery: GRUB, initramfs, Rescue Mode"
 icon: lucide/life-buoy
-description: "Linux boot from firmware to systemd and emergency recovery: GRUB parameters, rescue mode, broken fstab, and lost root access."
+description: "Fix unbootable Linux servers: GRUB rescue, initramfs rebuild, rescue vs emergency mode, broken fstab repair, lost root password, and cloud recovery."
 tags:
   - Linux
   - Troubleshooting
 ---
 
-# Boot Process and Recovery
+# Linux Boot Process and Recovery
 
 A Linux server boots in five stages: firmware, the GRUB bootloader, the kernel, the initramfs, and systemd. When a machine won't come up, the last message on the console tells you which stage failed, and each stage has its own fix.
+
+## Quick Recovery Reference
+
+| Console Symptom | Failed Stage | Fast Fix |
+|---|---|---|
+| `grub>` or `grub rescue>` | GRUB | Set `root` and `prefix`, load `linux` + `initrd`, boot, then run `grub-install` / `update-grub` |
+| `VFS: Unable to mount root fs` or dracut shell | initramfs | Boot an older kernel from GRUB, rebuild with `update-initramfs -u` or `dracut -f` |
+| `You are in emergency mode` / 90s mount timeout | systemd / `fstab` | Remount `/` read-write, fix `/etc/fstab`, verify with `findmnt --verify && mount -a` |
+| `Cannot open access to console, root account is locked` | Rescue / Emergency shell | Boot with `init=/bin/bash` (Ubuntu) or `rd.break` (RHEL) |
+| Slow boot after login works | systemd services | Run `systemd-analyze blame` and `systemd-analyze critical-chain` |
 
 ## What You'll Learn
 
@@ -49,6 +59,9 @@ ls /boot                                # installed kernels and initramfs images
 systemctl get-default                   # the target the system boots into
 journalctl --list-boots                 # boots the journal remembers
 journalctl -b -1 -p err                 # errors from the previous boot
+systemd-analyze time                    # kernel vs initramfs vs userspace boot time
+systemd-analyze critical-chain          # what blocked default.target on the slow path
+systemd-analyze blame | head -n 15      # slowest units at boot
 [ -d /sys/firmware/efi ] && echo UEFI || echo BIOS
 mokutil --sb-state                      # is Secure Boot on?
 ```
@@ -105,6 +118,31 @@ sudo grubby --info=DEFAULT             # confirm
 ```
 
 On RHEL 9, prefer `grubby` over editing `/etc/default/grub` and running `grub2-mkconfig`: boot entries are stored as separate files (Boot Loader Specification), and `grubby` updates them directly.
+
+## Recover from a `grub>` or `grub rescue>` Prompt
+
+If GRUB cannot find `/boot/grub/grub.cfg` or its modules (often after a disk reorder, deleted `/boot` file, or broken EFI update), you can boot manually from the GRUB shell and repair it once inside Linux:
+
+```text
+grub> ls                                     # list disks and partitions: (hd0,gpt1), (hd0,gpt2)
+grub> ls (hd0,gpt2)/boot                     # find the partition holding vmlinuz and initrd
+grub> set root=(hd0,gpt2)
+grub> linux /boot/vmlinuz-6.8.0-generic root=/dev/sda2 ro
+grub> initrd /boot/initrd.img-6.8.0-generic
+grub> boot
+```
+
+If you landed in the minimal **`grub rescue>`** prompt (even `linux` and `normal` aren't loaded yet), point `prefix` at the GRUB directory first, load `normal`, and then run the commands above:
+
+```text
+grub rescue> ls (hd0,gpt2)/boot/grub
+grub rescue> set root=(hd0,gpt2)
+grub rescue> set prefix=(hd0,gpt2)/boot/grub
+grub rescue> insmod normal
+grub rescue> normal
+```
+
+Once booted, regenerate the config and reinstall the bootloader (`sudo update-grub && sudo grub-install /dev/sda` on BIOS Ubuntu, or `sudo grub2-mkconfig -o /boot/grub2/grub.cfg` on RHEL). On UEFI systems, make sure `/boot/efi` is mounted before reinstalling.
 
 ## Boot an Older Kernel
 

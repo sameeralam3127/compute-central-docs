@@ -1,16 +1,17 @@
 ---
 title: "AWS for DevOps Engineers: A Practical Learning Path"
 icon: fontawesome/brands/aws
-description: "A practical AWS path for DevOps and SRE — IAM, VPC networking, EC2, load balancing, S3, ECS and EKS, databases, CloudWatch, security, and cost."
+description: "Practical DevOps engineering on AWS: IAM least privilege, OIDC CI/CD, VPC networking, ECS & EKS, RDS, CloudWatch observability, Terraform, and cost control."
 tags:
   - AWS
+  - DevOps
   - Cloud
   - Overview
 ---
 
-# AWS
+# AWS DevOps Engineering Guide
 
-This track covers the AWS services that DevOps and SRE engineers work with every week, focusing on how they fit together, what the safe defaults are, and where the sharp edges are. It isn't a certification course; it's the working knowledge you need to build, operate, and debug real systems.
+This track covers the AWS services that DevOps and SRE engineers work with every week, focusing on how they fit together, what the safe defaults are, and where the sharp edges are. It isn't a certification course; it's the working knowledge you need to build, automate, and debug real production systems on AWS.
 
 ## What You'll Learn
 
@@ -41,6 +42,16 @@ flowchart TB
 ```
 
 ## Read in This Order
+
+### Core AWS DevOps stack
+
+| Layer | AWS services & tools | What you standardize on |
+|---|---|---|
+| **Identity & CI/CD** | IAM Identity Center, IAM OIDC roles | Zero long-lived IAM keys in GitHub Actions or developer laptops |
+| **Infrastructure as Code** | Terraform / OpenTofu, AWS CDK | Remote state, per-environment workspaces, and module reuse |
+| **Compute & Containers** | ECS Fargate, EKS, EC2 Auto Scaling | Private-subnet workloads behind ALB + Route 53 + ACM |
+| **Data & State** | RDS / Aurora, S3, Secrets Manager | Multi-AZ databases, KMS encryption, automated backups |
+| **Observability & Cost** | CloudWatch, CloudTrail, Budgets, Cost Explorer | Actionable alarms, audit trails, mandatory `Owner`/`Purpose` tags |
 
 1. [Accounts, CLI, and Organizations](01-accounts-cli-and-organizations.md) — regions and AZs, multi-account structure, IAM Identity Center, CLI profiles, and budgets
 2. [IAM](02-iam.md) — policies, roles, trust policies, policy evaluation, least privilege, and OIDC for CI

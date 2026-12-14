@@ -10,6 +10,8 @@ tags:
 
 # Quality Gates, Quality Profiles, and New Code
 
+A **SonarQube quality gate** is the automated pass-or-fail policy checked before merging or releasing code: it verifies that new changes meet your thresholds for bugs, vulnerabilities, security hotspots, test coverage, and code duplication using the rules active in your **quality profile**.
+
 ## What You'll Learn
 
 - The difference between a quality profile (which rules run) and a quality gate (pass or fail)

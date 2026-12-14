@@ -1,20 +1,21 @@
 ---
 title: "AI Model Evaluation: Metrics, Test Sets, LLM-as-a-Judge"
 icon: lucide/bar-chart
-description: Evaluate AI systems with quantitative, qualitative, benchmark, LLM-as-judge, and reliability-focused methods for safer production AI workflows.
+description: "AI model and agent harness evaluation: quantitative metrics, golden test sets, tool trajectory assertions, LLM-as-a-judge, and CI regression gates."
 tags:
   - AI
   - Evaluation
   - LLM
 ---
 
-# AI Model Evaluation for Reliable AI Systems
+# AI Model and Agent Evaluation
 
 ## What You'll Learn
 
 - Quantitative, qualitative, and benchmark evaluation, and when to use each
 - Precision, recall, F1, groundedness, latency, and cost per request
 - How to build a practical evaluation set from real examples
+- How to test and evaluate an agent harness (tool trajectories, sandboxes, and CI gates)
 - How LLM-as-a-judge works, and its limits
 
 AI model evaluation is the process of measuring how well a model performs against defined objectives. It ensures reliability, accuracy, and usefulness before deploying models in real-world systems.
@@ -175,6 +176,22 @@ response = generate(
 print(response["response"])
 
 ```
+
+## How to Test and Evaluate an Agent Harness
+
+Evaluating an **agent harness** (the loop, tools, prompt, memory, and guardrails around the model) requires testing **behavior and side effects**, not just the final text string:
+
+| Check layer | What you verify | How to test it |
+|---|---|---|
+| **Final outcome (state)** | Did the agent solve the task in the workspace/sandbox? | Deterministic assertions on files modified, database rows, or API state after the run |
+| **Tool trajectory** | Did it call the right tools with valid arguments without unsafe shortcuts? | Inspect recorded tool-call sequence (`expected_tools` subset/order, no forbidden tool calls) |
+| **Guardrails & approvals** | Does it stop on step limits, budget caps, or destructive actions? | Inject failing tools, malformed outputs, and approval rejections in unit tests |
+| **Efficiency & reliability** | How many turns, tokens, and seconds did it spend, and does it pass consistently? | Run each task *k* times (`pass@k` / `pass^k`) and track token cost + p95 step count |
+
+1. **Test tools deterministically first** with normal unit tests (no LLM in the loop) — schema validation, path/permission checks, and error formatting.
+2. **Run the full harness against a repeatable sandbox** (seeded temp directory, container, or stubbed APIs) with fixed golden tasks covering normal, ambiguous, and adversarial inputs.
+3. **Grade with code wherever possible**, and reserve **LLM-as-a-judge** for open-ended reasoning or tone, calibrated against human-labeled examples.
+4. **Gate releases in CI** by running your fast deterministic subset on every PR and the full stochastic suite nightly or before prompt/model upgrades. See [Lab 7: Evaluating Your Agent](agent-labs/07-evaluating-your-agent.md) for a working evaluation harness.
 
 ## Common Mistakes
 

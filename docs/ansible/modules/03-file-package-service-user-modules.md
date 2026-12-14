@@ -1,7 +1,7 @@
 ---
-title: "Ansible File, Package, Service, and User Modules"
+title: "Ansible Modules: user, file, package, and service Examples"
 icon: lucide/boxes
-description: The core file, package, service, and user management modules — package, file, stat, lineinfile, blockinfile, user, group, authorized_key, cron, mount.
+description: "Examples for Ansible core modules: ansible.builtin.user, ansible.builtin.file, ansible.builtin.package, service, lineinfile, template, and stat."
 tags:
   - Ansible
   - Modules
@@ -68,7 +68,7 @@ Reach for the specific module when you need its extra parameters: `cache_valid_t
 
 Pin exact versions for anything you deploy: `name: nginx=1.26.*` (apt) or `name: nginx-1.26.2` (dnf).
 
-## Services
+## Services (`ansible.builtin.service` and `systemd_service`)
 
 ```yaml
 - name: Ensure nginx is running and starts on boot
@@ -98,9 +98,9 @@ Pin exact versions for anything you deploy: `name: nginx=1.26.*` (apt) or `name:
 
 `started`/`stopped` are idempotent. `restarted`/`reloaded` **always** report `changed` — put them in [handlers](../core-concepts/08-handlers.md), not in the main task list.
 
-## Files and Directories
+## Files and Directories (`ansible.builtin.file`, `copy`, `template`)
 
-### `file` — state of a path
+### `ansible.builtin.file` — state of a path
 
 ```yaml
 - name: Create the application directory tree
@@ -217,7 +217,7 @@ Both compare checksums, so an identical file reports `ok`. See [Templates for Co
 
 Without `regexp`, `lineinfile` appends a new line whenever the exact `line` is missing — a common way to end up with duplicate, conflicting settings. See [Module Decision Trees](02-module-decision-trees.md) for when `template` is the better choice.
 
-## Users and Access
+## Users and Access (`ansible.builtin.user` and `group`)
 
 ```yaml
 - name: Create the application group
@@ -234,6 +234,12 @@ Without `regexp`, `lineinfile` appends a new line whenever the exact `line` is m
     home: /opt/checkout
     create_home: false
 
+- name: Add an existing engineer to the docker group without dropping other groups
+  ansible.builtin.user:
+    name: alice
+    groups: docker
+    append: true                 # without append: true, secondary groups are replaced
+
 - name: Authorize an engineer's SSH key
   ansible.posix.authorized_key:
     user: alice
@@ -241,7 +247,13 @@ Without `regexp`, `lineinfile` appends a new line whenever the exact `line` is m
     state: present
 ```
 
-`user` with `state: absent` and `remove: true` also deletes the home directory. A full team-access design is in [Case Study: User and SSH Access](../case-studies/04-user-and-ssh-access.md); key-based authentication itself ties to [SSH and Connectivity](../getting-started/05-ssh-and-connectivity.md).
+Key `ansible.builtin.user` details that catch people out:
+
+- **`append: true`:** Without `append: true`, setting `groups:` replaces the user's entire list of secondary groups instead of adding to them.
+- **`password:`:** Expects a hashed shadow string (never plaintext) — generate it with `{{ my_password | password_hash('sha512') }}` and pass `update_password: on_create` if you only want to set it for new accounts.
+- **`state: absent` + `remove: true`:** Removes the user **and** deletes their home directory and mail spool.
+
+A full team-access design is in [Case Study: User and SSH Access](../case-studies/04-user-and-ssh-access.md); key-based authentication itself ties to [SSH and Connectivity](../getting-started/05-ssh-and-connectivity.md).
 
 ## Scheduling
 

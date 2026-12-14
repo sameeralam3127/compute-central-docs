@@ -1,7 +1,7 @@
 ---
 title: "AI Workloads on Kubernetes: LLM Inference and Agents"
 icon: lucide/brain-circuit
-description: "Run LLM inference and AI agents on Kubernetes: GPU scheduling, vLLM, Gateway API Inference Extension, llm-d, and agent gateways."
+description: "Run LLM inference and AI agents on Kubernetes: GPU scheduling, vLLM, disaggregated serving with llm-d, Gateway API Inference Extension, and observability."
 tags:
   - Kubernetes
   - AI
@@ -38,9 +38,13 @@ flowchart LR
 |---|---|---|---|
 | GPUs | Getting scarce accelerators to the right pods | NVIDIA GPU Operator and device plugin; Dynamic Resource Allocation as drivers mature | [GPUs on Kubernetes](01-gpus-on-kubernetes.md) |
 | Model serving | Batching requests, managing the KV cache, an OpenAI-compatible API | vLLM, SGLang, KServe `LLMInferenceService`, llm-d | [Serving LLMs with vLLM](02-serving-llms-with-vllm.md) |
-| Inference routing | Sending each request to the replica that can serve it best | Gateway API Inference Extension (`InferencePool`) with the llm-d router | [Inference Routing](03-inference-routing-with-gateway-api.md) |
+| Inference routing & disaggregation | Prefix-cache-aware routing and prefill/decode disaggregation for vLLM | Gateway API Inference Extension (`InferencePool`) with the **llm-d** stack | [Inference Routing](03-inference-routing-with-gateway-api.md) |
 | Agents | Identity, tool access, token budgets, isolating generated code | agentgateway, Agent Router, Agent Sandbox, Agent Substrate, kagent | [Agents and Agent Gateways](04-agents-and-agent-gateways.md) |
-| Observability | Time to first token, tokens and cost, GPU saturation, agent traces | vLLM and DCGM metrics, OpenTelemetry GenAI conventions | [AI Observability](../../ai-guide/ai-observability.md) |
+| Observability | Time to first token, KV cache, tokens/cost, GPU saturation, distributed traces | vLLM and DCGM metrics, Gateway/EPP telemetry, OpenTelemetry GenAI conventions | [AI Observability](../../ai-guide/ai-observability.md) |
+
+### Disaggregated LLM serving and distributed inference routing
+
+For **disaggregated LLM serving with vLLM on Kubernetes**, **[llm-d](https://llm-d.ai/)** (CNCF Sandbox, v1.0) is the Kubernetes-native stack built directly on the **Gateway API Inference Extension** (`InferencePool`). Instead of running prefill and decode on the same GPU pool, llm-d separates **prefill pods** (compute-bound prompt processing) from **decode pods** (memory-bandwidth-bound token streaming), transfers KV cache state over NIXL/RDMA, and uses an **endpoint picker (EPP)** that scrapes live vLLM queue depth, KV cache usage, and prefix-cache hits to route every request. Paired with OpenTelemetry spans from the gateway and Prometheus metrics from vLLM and DCGM, platforms correlate routing decisions, time to first token (TTFT), and GPU saturation end to end.
 
 ## Read in This Order
 

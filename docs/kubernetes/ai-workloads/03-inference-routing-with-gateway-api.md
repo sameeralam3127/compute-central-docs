@@ -276,14 +276,15 @@ spec:
         request: 300s
 ```
 
-### llm-d: the full stack
+### llm-d: disaggregated serving, routing, and observability
 
-[llm-d](https://llm-d.ai/) is a Kubernetes-native distributed inference stack. It was founded by Red Hat, Google Cloud, IBM Research, CoreWeave, and NVIDIA, became a CNCF Sandbox project in March 2026, and released v1.0 in October 2026. The router on this page is one part of it. The rest are "well-lit paths": tested recipes for harder setups.
+[llm-d](https://llm-d.ai/) is a Kubernetes-native distributed inference stack built around vLLM and the Gateway API Inference Extension. It was founded by Red Hat, Google Cloud, IBM Research, CoreWeave, and NVIDIA, became a CNCF Sandbox project in March 2026, and released v1.0 in October 2026. The router on this page is one part of it. The rest are "well-lit paths": tested recipes for harder setups.
 
 - **Prefix-cache-aware routing**, approximate or "precise" (driven by KV cache events from the engines), plus KV cache offloading to CPU memory and disk.
-- **Prefill/decode disaggregation**: separate pods for reading prompts and for generating, with the KV cache moved between them over RDMA. This helps when long prompts and long outputs compete for the same GPUs.
+- **Prefill/decode disaggregation with vLLM**: separate Kubernetes pools for reading long prompts (compute-bound prefill) and generating output tokens (memory-bandwidth-bound decode), transferring the KV cache between them via NIXL over RDMA. Disaggregating stops a huge prompt from stalling interactive token streams on shared GPUs and lets you scale prefill and decode independently.
 - **Wide expert parallelism** for large mixture-of-experts models across many GPUs.
-- **SLO-aware autoscaling** built on KEDA and metrics from the picker.
+- **SLO-aware autoscaling** built on KEDA and queue/KV-cache metrics from the picker and vLLM.
+- **Distributed inference observability**: the gateway emits OpenTelemetry GenAI spans (`gen_ai.usage.*`, model, routing latency), the endpoint picker exposes scoring and flow-control metrics, and vLLM plus DCGM report per-pod TTFT, `vllm:kv_cache_usage_perc`, `vllm:num_requests_waiting`, and GPU tensor/memory saturation — letting operators trace why a specific request had slow TTFT back to a specific pod and queue.
 
 It runs on GPUs, TPUs, and other accelerators, and uses LeaderWorkerSet for multi-node replicas. KServe's `LLMInferenceService` is built on llm-d, so the same ideas sit under that platform API too.
 

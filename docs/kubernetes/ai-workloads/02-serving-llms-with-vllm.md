@@ -261,7 +261,7 @@ When the weights or the needed KV cache don't fit on one GPU, split the model ac
               nvidia.com/gpu: "2"
 ```
 
-Keep tensor parallelism inside one node, where GPUs talk over NVLink or PCIe. For models that need several nodes, use [LeaderWorkerSet](https://lws.sigs.k8s.io/) or llm-d's well-lit paths, covered on [the next page](03-inference-routing-with-gateway-api.md#llm-d-the-full-stack).
+Keep tensor parallelism inside one node, where GPUs talk over NVLink or PCIe. For models that need several nodes, use [LeaderWorkerSet](https://lws.sigs.k8s.io/) or llm-d's well-lit paths (including disaggregated prefill/decode serving), covered on [the next page](03-inference-routing-with-gateway-api.md#llm-d-disaggregated-serving-routing-and-observability).
 
 ### Beyond a plain Deployment
 
