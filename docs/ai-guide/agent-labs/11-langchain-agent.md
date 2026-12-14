@@ -1,7 +1,7 @@
 ---
-title: "LangChain Agent Tutorial: create_agent and Middleware"
+title: "LangChain Agents Tutorial: Tools, create_agent & Middleware"
 icon: lucide/link
-description: "Rebuild a tool-using AI agent with LangChain 1.x and Claude: create_agent, @tool, ChatAnthropic, call limits, and human approval middleware."
+description: "Practical LangChain 1.x agent tutorial and example: define tools with @tool, build agents with create_agent, add call limits, and pause for human approval."
 tags:
   - AI
   - Agents
@@ -9,18 +9,27 @@ tags:
   - Lab
 ---
 
-# Lab 11: LangChain
+# LangChain Agent Tutorial: Tools, `create_agent`, and Middleware
+
+A **LangChain agent** pairs a chat model with Python `@tool` functions inside a loop: the model inspects the task, decides which tool to call, reads the tool output, and repeats until it can produce a final answer. In LangChain 1.x, `create_agent` builds that loop on LangGraph and lets you attach middleware for step limits, PII redaction, and human approval.
 
 ## What You'll Learn
 
-- How the hand-written agent from Lab 2 maps onto LangChain 1.x
-- How to define tools with `@tool` and build an agent with `create_agent`
-- How LangChain middleware replaces the step limit and approval gate
+- How to define LangChain agent tools with `@tool` and type hints
+- How to build a working LangChain agent example with `create_agent`
+- How LangChain middleware replaces hand-written step limits and human approval gates
 - What a framework gives you, and what it costs
 
-## The Same Agent, Different Code
+## Prerequisites
 
-You already know what an agent does. This lab rebuilds the Lab 2 agent in LangChain so you can see which parts the framework takes over:
+```bash
+pip install -U langchain langchain-anthropic langgraph
+export ANTHROPIC_API_KEY="sk-ant-..."
+```
+
+## How This Maps to a Hand-Written Loop
+
+If you followed [Lab 2](02-tools-and-guardrails.md), this lab rebuilds the exact same incident-response agent in LangChain so you can see which parts the framework takes over:
 
 | Lab 2 (hand-written) | LangChain 1.x |
 |---|---|

@@ -1,7 +1,7 @@
 ---
 title: "Fix Ansible Module Errors: Not Found, MODULE FAILURE, setup"
 icon: lucide/octagon-x
-description: "Fix Ansible module errors: couldn't resolve module, missing Python, MODULE FAILURE, ansible.legacy.setup failures, and result deserialization errors."
+description: "Fix Ansible module errors: couldn't resolve module, MODULE FAILURE, ansible.legacy.setup failures, deserialization failed (no start of JSON), and failed_when."
 tags:
   - Ansible
   - Troubleshooting
@@ -133,6 +133,12 @@ callback_result_format = yaml
 fatal: [web01]: FAILED! => {"ansible_facts": {}, "changed": false, "failed_modules": {"ansible.legacy.setup": {"failed": true, "module_stderr": "...", "msg": "MODULE FAILURE\nSee stdout/stderr for the exact error", "rc": 1}}, "msg": "The following modules failed to execute: ansible.legacy.setup\n"}
 ```
 
+On `ansible-core` 2.19 and later, the wrapper reads:
+
+```text
+[ERROR]: Task failed: Action failed: The following modules failed to execute: ansible.legacy.setup.
+```
+
 `ansible.legacy.setup` is the module behind the implicit **Gathering Facts** step, so the play failed before your first task. The real cause is in `module_stderr` inside `failed_modules`:
 
 | `module_stderr` shows | Cause | Fix |
@@ -156,12 +162,14 @@ ansible-core 2.19 and later word the same failure differently:
 [ERROR]: Task failed: Action failed: Module result deserialization failed: No start of json char found
 ```
 
-A module reports its result by printing a JSON document. This error means Ansible got output back but found no JSON in it at all, so the module never really ran or something replaced its output. Common causes:
+A module reports its result by printing a single JSON document to stdout. This error means Ansible got output back from the remote host, but the output did not start with `{` (or had non-JSON text before it), so the module never really ran or something replaced its stdout.
 
-- `ansible_python_interpreter` points at something that isn't a working Python: a wrapper script, a deleted virtualenv, or a different program.
-- The host's Python is too old for your `ansible-core`. The module dies with a `SyntaxError` before printing anything, so stdout is empty. See [Python is too old](#python-is-too-old).
-- A custom module in `library/` prints plain text instead of calling `module.exit_json()`.
-- A shell startup file or wrapper on the host exits early for non-interactive sessions.
+| What `-vvv` shows in `module_stdout` / `module_stderr` | Cause | Fix |
+|---|---|---|
+| Login banner, MOTD, or `echo` output before `{...}` | A shell startup file (`/etc/profile`, `~/.bashrc`) prints text on non-interactive SSH | Guard prints behind `[[ $- == *i* ]]` in `~/.bashrc`, or suppress `/etc/motd` |
+| `sudo: sorry, you must have a tty to run sudo` | `pipelining = True` in `ansible.cfg` while `requiretty` is set in sudoers | Remove `Defaults requiretty` in `/etc/sudoers` or set `pipelining = False` |
+| `/usr/bin/python3: No such file` or `SyntaxError` | `ansible_python_interpreter` points at a broken path, wrapper script, or too-old Python | Verify with `ansible web01 -m ansible.builtin.raw -a "/usr/bin/python3 --version"` and fix the path |
+| Plain text from a local `library/*.py` script | A custom module used `print()` instead of `module.exit_json()` | Remove debug `print()` calls and return results via `module.exit_json(...)` |
 
 Run the task with `-vvv` and read `module_stdout` and `module_stderr`, which show what actually came back. Then test the interpreter directly:
 
@@ -202,6 +210,23 @@ fatal: [web01]: FAILED! => {"changed": true, "cmd": ["grep", "-q", "feature_x", 
 ```
 
 See [Error Handling](../playbook-engineering/02-error-handling.md) and [Command vs. Shell](../modules/01-command-vs-shell-vs-raw-vs-script.md).
+
+### Custom failure messages with `failed_when`, `fail`, and `assert`
+
+`failed_when:` only evaluates a boolean condition — it does not accept a custom `msg:` field directly. When you want a clear message instead of the raw command JSON, follow `register` with `ansible.builtin.fail` or `ansible.builtin.assert`:
+
+```yaml
+- name: Verify database port is reachable
+  ansible.builtin.command: nc -z db.internal 5432
+  register: db_check
+  changed_when: false
+  failed_when: false
+
+- name: Stop with a clear message if the database is unreachable
+  ansible.builtin.fail:
+    msg: "Database db.internal:5432 is unreachable (rc={{ db_check.rc }}): {{ db_check.stderr }}"
+  when: db_check.rc != 0
+```
 
 ## Inspecting What Actually Ran on the Host
 

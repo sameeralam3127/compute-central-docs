@@ -1,21 +1,34 @@
 ---
-title: "Containers on macOS: Docker Desktop and Alternatives"
+title: "Docker on macOS & Apple Silicon: Desktop vs Alternatives"
 icon: lucide/laptop
-description: "Why Linux containers on macOS run in VMs, how Docker Desktop, Colima, OrbStack, Podman Desktop, and Apple's container tool compare."
+description: "Run Docker containers on macOS and Apple Silicon: Docker Desktop vs OrbStack, Colima, Podman, and Apple container, plus Rosetta 2 amd64 emulation."
 tags:
   - Docker
   - macOS
+  - Apple Silicon
   - Beyond Docker
 ---
 
-# macOS and Apple Container Technology
+# Docker and Containers on macOS (Apple Silicon & Intel)
 
 ## What You'll Learn
 
-- Why every Linux container on a Mac runs inside some kind of virtual machine
-- How Docker Desktop is put together, and the performance consequences
-- The main alternatives, and how Apple's `container` tool differs architecturally
-- How to handle Apple silicon (arm64) vs. amd64 images correctly
+- Why every Linux container on macOS runs inside a Linux virtual machine
+- How Docker Desktop, OrbStack, Colima, Podman Desktop, and Apple's `container` compare
+- How to handle Apple Silicon (`arm64`) vs. `linux/amd64` images with Rosetta 2
+- Why `docker-osx` is the reverse direction (macOS inside a container on Linux)
+
+## Quick Comparison: Best Docker Setup for macOS
+
+| Tool | Model | Apple Silicon & Rosetta | Licensing | Best for |
+|---|---|---|---|---|
+| **Docker Desktop** | Managed Linux VM + GUI | Native `arm64`; Rosetta 2 for fast `amd64` emulation | Free for personal / small business; paid above thresholds | Standard Docker CLI, Compose, extensions, Kubernetes toggle |
+| **OrbStack** | Lightweight Linux VM + GUI | Native `arm64`; fast Rosetta 2 `amd64` & VirtioFS | Commercial (free personal tier) | Fastest startup, lowest idle RAM/battery use, full Docker drop-in |
+| **Colima** | Lima-managed Linux VM (CLI) | Native `arm64`; optional Rosetta with `vz` | Open source (MIT) | Free, scriptable Docker/containerd CLI replacement |
+| **Podman Desktop** | Fedora CoreOS VM (`podman machine`) | Native `arm64`; QEMU/Rosetta support | Open source (Apache-2.0) | Rootless-first workflows and Kubernetes Pod YAML |
+| **Apple `container`** | One micro-VM per container | Apple Silicon + macOS 26+ | Open source (Apache-2.0) | Per-container kernel isolation on modern macOS |
+
+If you want a drop-in `docker` and `docker compose` workflow with zero migration friction, **OrbStack** and **Colima** are the most popular alternatives to **Docker Desktop** on Apple Silicon Macs.
 
 ## Why a VM Is Always Involved
 
@@ -73,8 +86,10 @@ docker run --rm --platform linux/amd64 alpine uname -m       # x86_64, emulated
 ```
 
 - Pulling a multi-arch image gives you the arm64 variant — fast and native.
-- An amd64-only image runs under emulation (Rosetta or QEMU): it works, but can be slow or occasionally fail.
-- An image you **build** on a Mac is arm64 by default. Push it to amd64 servers and it fails with `exec format error`.
+- An amd64-only image runs under emulation (Rosetta 2 on Apple Virtualization.framework, or QEMU): Rosetta 2 is much faster than QEMU for CPU-bound builds, though some low-level syscalls or AVX instructions still require native `amd64` hardware.
+- An image you **build** on an Apple Silicon Mac is arm64 by default. Push it to amd64 servers and it fails with `exec format error`.
+
+Enable **VirtioFS** and **Rosetta for x86_64/amd64 emulation** in Docker Desktop (**Settings → General / Features in development**) or Colima (`colima start --vm-type vz --vz-rosetta --mount-type virtiofs`) for near-native speed on M-series Macs.
 
 Build for the target, or for both:
 
@@ -102,6 +117,9 @@ docker run --rm hello-world
 ```
 
 All of these run Linux containers in a Linux VM. They differ in licensing, resource use, file-sharing performance, and extras such as bundled Kubernetes. Check Docker Desktop's subscription terms for larger organizations before standardizing on it.
+
+!!! note "Running macOS inside Docker (`docker-osx`) is the opposite"
+    If you are looking for `docker-osx` (running macOS *itself* inside a container on a Linux host via QEMU/KVM), that is separate from running Linux containers on a Mac. On Linux, `docker-osx` wraps a QEMU/KVM macOS VM inside a privileged container for CI or testing, and requires hardware virtualization (`/dev/kvm`) plus compliance with Apple's macOS licensing (Apple hardware).
 
 ## Apple's container Tool
 

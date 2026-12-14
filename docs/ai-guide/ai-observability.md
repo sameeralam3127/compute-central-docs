@@ -1,16 +1,17 @@
 ---
-title: "AI Observability: Monitoring LLMs, Agents, and GPUs"
+title: "AI & LLM Observability: GenAI Traces, Agents, and GPUs"
 icon: lucide/activity
-description: "Production AI observability: time to first token, token cost, GPU saturation, OpenTelemetry GenAI traces, vLLM/DCGM metrics, and alerts."
+description: "Production AI, GenAI, and inference observability: LLM and agent tracing (Langfuse, LangSmith, OpenAI, LiteLLM), vLLM/DCGM GPU metrics, and token cost."
 tags:
   - AI
   - Observability
   - LLM
+  - GenAI
 ---
 
-# AI Observability for LLMs and Agents
+# AI, GenAI, and Inference Observability
 
-AI observability, often called LLM observability, means monitoring, tracing, and evaluating systems built on language models. It tells you how fast they answer, what they cost in tokens, which prompts and tools an agent used, whether the GPUs underneath are saturated, and whether the answers are any good.
+AI observability — also called LLM observability or GenAI observability — means monitoring, tracing, and evaluating systems built on language models, inference servers, and autonomous agents. It tells you how fast models answer, what each run costs in tokens, which prompts, retrieved context, and tools an agent used, whether the GPUs underneath are saturated, and whether the answers are accurate.
 
 ## What You'll Learn
 
@@ -175,11 +176,33 @@ The full prompt and response are what you want when debugging a bad answer, and 
 
 A workable policy is to capture content in development, sample it with redaction in production, and keep it for days, not months.
 
-### Gateways: tokens and cost per tenant
+### Gateways: OpenAI, LiteLLM, and per-tenant token cost
 
-Model servers know tokens per model, not per customer. The gateway in front of them is where you attribute tokens to users, teams, and agents. Both [agentgateway and Agent Router](../kubernetes/ai-workloads/04-agents-and-agent-gateways.md#agent-gateways-in-november-2026) count tokens per request, export metrics and traces, and enforce budgets. Calculate cost from provider-reported usage (`gen_ai.usage.*`), with separate prices for input, output, and cached tokens. Don't estimate it from request counts.
+Model servers know tokens per model, not per customer. An LLM gateway or SDK integration in front of OpenAI, Anthropic, and self-hosted vLLM is where you attribute tokens and cost to users, teams, and agents.
+
+- **OpenAI and OpenAI-compatible SDKs:** Instrument calls with `opentelemetry-instrumentation-openai` (or OpenLLMetry / OpenLIT) to capture `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens`, model name, finish reason, and latency on every span. If you use OpenAI's Agents SDK, built-in tracing records runs, handoffs, and tool calls out of the box.
+- **LiteLLM Proxy and SDK:** LiteLLM supports first-class observability callbacks (`langfuse`, `otel`, `prometheus`) so every call routed across OpenAI, Anthropic, Bedrock, or vLLM emits unified latency, fallback, error, and dollar-cost metrics:
+
+```yaml title="litellm_config.yaml"
+litellm_settings:
+  callbacks: ["otel", "prometheus"]   # or "langfuse" for prompt/trace UI
+```
+
+Both [agentgateway and Agent Router](../kubernetes/ai-workloads/04-agents-and-agent-gateways.md#agent-gateways-in-november-2026) also count tokens per request, export OTLP metrics and traces, and enforce budgets. Calculate cost from provider-reported usage (`gen_ai.usage.*`), with separate prices for input, output, and cached tokens — don't estimate it from request counts.
 
 For agents, measure cost per task, not per call. One user question can fan out into dozens of model calls and tool calls, and the trace is the natural unit: sum the tokens over the trace.
+
+### AI agent observability: out-of-the-box vs. bolt-on
+
+When an agent takes actions rather than just answering a single prompt, a trace must capture **seven signals per run** in one tree: the prompt/system instructions, retrieved RAG context, every tool call (arguments, stdout/response, exit status), model routing/decisions, per-step latency, errors/retries, and total token cost.
+
+| Approach | Examples | What you get out of the box | Trade-off |
+|---|---|---|---|
+| **Framework-native tracing** | **LangSmith** (with LangChain/LangGraph), OpenAI Traces (with OpenAI Agents SDK) | Automatic capture of prompts, retrieved docs, tool calls, decisions, latency, errors, and token cost with almost zero boilerplate | Tied closely to one framework or provider |
+| **Bolt-on OTel & open-source LLM platforms** | **Langfuse**, **Arize Phoenix**, **OpenLIT** | Framework-agnostic agent traces, prompt/context/tool inspection, token cost tracking, and online evals via OpenTelemetry or drop-in SDKs | Requires adding an OTel instrumentation/callback layer, though it avoids vendor lock-in |
+| **Gateway + Prometheus/Grafana** | **LiteLLM Proxy**, **agentgateway**, Prometheus + Tempo | Centralized auth, rate limits, fallback errors, token spend per team, and GPU/inference saturation | Sees model calls and MCP tool traffic at the boundary, not internal Python reasoning unless combined with app spans |
+
+If you already build on LangChain/LangGraph and want zero-setup agent debugging, **LangSmith** works out of the box. If you run multiple frameworks or want self-hosted, OpenTelemetry-compatible storage, **Langfuse** or **Arize Phoenix** paired with OpenTelemetry GenAI spans gives you the same per-run breakdown without tying your traces to one SDK.
 
 ### Quality in production
 

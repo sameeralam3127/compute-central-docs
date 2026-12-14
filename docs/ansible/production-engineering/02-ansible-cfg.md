@@ -1,7 +1,7 @@
 ---
-title: "ansible.cfg Settings Explained"
+title: "ansible.cfg Example & Settings Explained (Search Order)"
 icon: lucide/settings
-description: "How ansible.cfg is discovered (ANSIBLE_CONFIG, ./ansible.cfg, ~/.ansible.cfg, /etc/ansible) and the settings that matter in production."
+description: "Production ansible.cfg example and search order (ANSIBLE_CONFIG, ./ansible.cfg, ~/.ansible.cfg, /etc/ansible): pipelining, forks, callbacks, and defaults."
 tags:
   - Ansible
   - Production

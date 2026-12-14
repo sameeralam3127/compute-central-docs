@@ -1,14 +1,14 @@
 ---
-title: "Secrets Management With Vault: Dynamic Secrets and Auth"
+title: "Vault Secrets Management: KV, Dynamic Secrets & Auth"
 icon: lucide/vault
-description: "Manage secrets with Vault or OpenBao — KV, policies, dynamic database credentials, Kubernetes and GitHub Actions auth, and External Secrets."
+description: "Secrets management with HashiCorp Vault and OpenBao: KV v2 static secrets, dynamic database credentials, Kubernetes & OIDC auth, and rotation."
 tags:
   - Security
   - Vault
   - Secrets
 ---
 
-# Secrets Management With Vault
+# Secrets Management With Vault and OpenBao
 
 ## What You'll Learn
 
@@ -37,6 +37,16 @@ A secrets manager provides:
 **HashiCorp Vault** is the most widely used self-managed secrets manager, available as self-hosted Community and Enterprise editions or as HCP Vault Dedicated. Since 2023 it has been distributed under the Business Source License. **OpenBao** is an open-source fork under the Linux Foundation, maintaining API compatibility with most Vault features; its CLI is `bao` instead of `vault`. The concepts and most commands on this page apply to both.
 
 Cloud-native alternatives — AWS Secrets Manager, Azure Key Vault, Google Secret Manager — are often the simplest choice for workloads on a single cloud. See [AWS Security and Secrets](../cloud/aws/10-security-and-secrets.md). Vault is valuable when you run across several clouds and on-premises, need dynamic secrets for many backends, or want one policy and audit model everywhere.
+
+### Secrets engines at a glance
+
+| Engine | Secret type | Rotation & revocation | Common use case |
+|---|---|---|---|
+| `kv` (v2) | Static key-value | Versioned; rotated manually or by pipeline | Third-party API keys, webhook secrets |
+| `database` | Dynamic, per-lease | Created on demand, auto-revoked at TTL expiry | PostgreSQL, MySQL, MongoDB credentials |
+| `aws` / `gcp` / `azure` | Dynamic IAM / STS | Short-lived tokens/roles tied to a lease | Ephemeral cloud credentials for jobs and CI |
+| `pki` | Dynamic X.509 certs | Short-TTL certs replacing long-lived TLS keys | Internal mTLS and service certificates |
+| `transit` | Encryption as a service | Key rotation in Vault without exposing keys | Encrypting PII at rest from app code |
 
 ## Core Concepts
 
